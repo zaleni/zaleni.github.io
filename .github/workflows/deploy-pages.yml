@@ -36,10 +36,17 @@ jobs:
       - name: Build static site
         run: npm run build
 
+      - name: Lint source
+        run: npm run lint
+
+      - name: Test rendered site
+        run: node --test tests/rendered-html.test.mjs
+
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./dist/client
+          include-hidden-files: true
 
   deploy:
     environment:

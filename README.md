@@ -1,6 +1,6 @@
 # Jiahao Jiang — Personal Homepage
 
-An original, Chinese-first academic homepage for Jiahao Jiang (江佳浩), focused on embodied AI, vision-language-action models, world modeling, training systems, and robot learning.
+An original, Chinese-first academic homepage for Jiahao Jiang (江佳浩), focused on embodied AI, VLA/WAM foundation models, large-model infrastructure, and robot learning.
 
 ## Local development
 
@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open `http://localhost:3000`. The final homepage is served directly at `/`.
 
 ## Production build
 
@@ -17,7 +17,8 @@ Open `http://localhost:3000`.
 npm run build
 ```
 
-The static GitHub Pages site is exported to `dist/client/`.
+The static GitHub Pages site is exported to `dist/client/`. Build output and
+local dependencies are ignored by Git and should not be uploaded manually.
 
 ## GitHub Pages
 
@@ -36,13 +37,14 @@ This repository assumes a user-site URL (`https://zaleni.github.io/`). If it is 
 
 ## Design
 
-The visual system is a quiet academic profile: a light-gray canvas, white information cards, compact publication rows, restrained lavender accents, and responsive three-column layout. It prioritizes reading and evidence over decorative effects.
+The public site uses an editorial academic layout with a warm paper palette,
+compact profile rail, evidence-first publication entries, project video cards,
+and responsive desktop/mobile compositions.
 
 ## Publication thumbnail sources
 
 - WSA₁: official repository `assets/overview.png`
 - MiVLA: Figure 1 from the official arXiv HTML version
 - InternVLA-A1.5: official project-page teaser
+- CFQuant: Figure 4(b) from the accepted Acta Automatica Sinica manuscript
 - Wheat segmentation: qualitative results from the official arXiv HTML version
-
-The low-bit Transformer PTQ entry intentionally uses a text-only placeholder because no verified public project image is available.
