@@ -1,4 +1,7 @@
 import Image from "next/image";
+import HolographicTicket from "./holographic-ticket";
+import ResearchAtlas from "./research-atlas";
+import SectionNavLinks from "./section-nav-links";
 import {
   awards,
   education,
@@ -39,14 +42,16 @@ const personSchema = {
 };
 
 function Arrow() {
-  return <span aria-hidden="true">↗</span>;
+  return <span className="hybrid-arrow" aria-hidden="true">↗</span>;
 }
 
 function PanelHeading({
+  index,
   title,
   english,
   note,
 }: {
+  index: string;
   title: string;
   english: string;
   note?: string;
@@ -54,7 +59,8 @@ function PanelHeading({
   return (
     <header className="hybrid-panel-heading">
       <div>
-        <span>{title}</span>
+        <b className="hybrid-panel-index" aria-hidden="true">{index}</b>
+        <h2>{title}</h2>
         <small>{english}</small>
       </div>
       {note && <p>{note}</p>}
@@ -113,10 +119,11 @@ export default function Homepage() {
 
       <div className="hybrid-grid">
         <aside className="hybrid-profile-column">
-          <section className="hybrid-profile-card" aria-label="个人资料">
+          <HolographicTicket className="hybrid-profile-card" label="个人资料">
             <div className="hybrid-card-code">
               <span>PROFILE / 01</span>
               <i aria-hidden="true" />
+              <small className="hybrid-ticket-drag-hint" aria-hidden="true">DRAG ↔</small>
             </div>
             <div className="hybrid-photo">
               <Image
@@ -166,12 +173,13 @@ export default function Homepage() {
               </a>
             </div>
 
-          </section>
+          </HolographicTicket>
 
-          <section className="hybrid-education-card" aria-label="教育经历">
+          <HolographicTicket className="hybrid-education-card" label="教育经历">
             <div className="hybrid-card-code">
               <span>EDUCATION / 02</span>
               <i aria-hidden="true" />
+              <small className="hybrid-ticket-drag-hint" aria-hidden="true">DRAG ↔</small>
             </div>
             <div className="hybrid-focus-heading">
               <h2>教育经历</h2>
@@ -201,12 +209,13 @@ export default function Homepage() {
                 </article>
               ))}
             </div>
-          </section>
+          </HolographicTicket>
 
-          <section className="hybrid-research-card" aria-label="研究方向">
+          <HolographicTicket className="hybrid-research-card" label="研究方向">
             <div className="hybrid-card-code">
               <span>RESEARCH / 03</span>
               <i aria-hidden="true" />
+              <small className="hybrid-ticket-drag-hint" aria-hidden="true">DRAG ↔</small>
             </div>
             <div className="hybrid-focus-heading">
               <h2>研究方向</h2>
@@ -226,49 +235,62 @@ export default function Homepage() {
                 <div><b>大模型 Infra</b><p>Data Pipeline · Distributed Training · Optimizer</p></div>
               </li>
             </ol>
-          </section>
+          </HolographicTicket>
         </aside>
 
         <div className="hybrid-content-column">
           <nav className="hybrid-nav" aria-label="页面导航">
-            <div className="hybrid-nav-identity" aria-hidden="true">
-              <b>JJ</b>
-              <span><strong>江佳浩</strong><small>ACADEMIC PROFILE</small></span>
-            </div>
-            <div className="hybrid-nav-links">
-              <a className="active" href="#hybrid-about">关于我</a>
-              <a href="#hybrid-publications">论文</a>
-              <a href="#hybrid-experience">经历</a>
-              <a href="#hybrid-awards">竞赛荣誉</a>
-            </div>
+            <a
+              className="hybrid-nav-brand"
+              href="#hybrid-about"
+              aria-label="江佳浩，返回关于我"
+            >
+              <span className="hybrid-nav-mark" aria-hidden="true">
+                <Image
+                  src="/nuclear.png"
+                  alt=""
+                  width={40}
+                  height={40}
+                  sizes="40px"
+                  priority
+                />
+              </span>
+              <span className="hybrid-nav-brand-copy">
+                <strong>江佳浩</strong>
+                <small>PROFILE / 2026</small>
+              </span>
+            </a>
+            <SectionNavLinks />
           </nav>
 
           <section className="hybrid-panel hybrid-about" id="hybrid-about">
-            <PanelHeading title="关于我" english="ABOUT ME" />
-            <div className="hybrid-about-copy">
-              <p>
-                我目前是<strong>同济大学</strong>硕士研究生，师从
-                <a href="https://cs.tongji.edu.cn/info/1061/3722.htm" {...externalProps}>
-                  宋井宽
-                </a>
-                教授；同时在<strong>上海人工智能实验室（AI Lab）</strong>进行科研实习，mentor 为
-                <a href="https://mahaoxiang822.github.io/" {...externalProps}>
-                  马浩翔
-                </a>
-                研究员。
-              </p>
-              <p>
-                我的研究聚焦<strong>VLA / WAM 基础模型</strong>与<strong>大模型 Infra</strong>，
-                重点探索 world dynamics 与 action generation 的联合建模，以及模型在不同任务、
-                场景和机器人本体间的泛化。相关工作覆盖 MoT 模型架构、大规模预训练、embodied data
-                pipeline、distributed training，以及仿真 / 真机评测与部署。
-              </p>
+            <PanelHeading index="01" title="关于我" english="ABOUT ME" />
+            <div className="hybrid-about-layout">
+              <div className="hybrid-about-copy">
+                <p>
+                  我目前是<strong>同济大学</strong>硕士研究生，师从
+                  <a className="hybrid-person-link" href="https://cs.tongji.edu.cn/info/1061/3722.htm" {...externalProps}>宋井宽</a>
+                  教授，27年毕业；同时在<strong>上海人工智能实验室</strong><strong className="hybrid-lab-label">（AI Lab）</strong>
+                  进行科研实习，mentor 为
+                  <a className="hybrid-person-link" href="https://mahaoxiang822.github.io/" {...externalProps}>马浩翔</a>
+                  研究员。
+                </p>
+                <p>
+                  我的研究聚焦<strong>VLA / WAM 基础模型</strong>与<strong>大模型 Infra</strong>，
+                  重点探索 world dynamics 与 action generation 的联合建模，以及模型在不同任务、
+                  场景和机器人本体间的泛化。相关工作覆盖 MoT 模型架构、大规模预训练、embodied data
+                  pipeline、distributed training，以及仿真 / 真机评测与部署。
+                </p>
+              </div>
+
+              <ResearchAtlas />
             </div>
 
           </section>
 
           <section className="hybrid-panel hybrid-publications" id="hybrid-publications">
             <PanelHeading
+              index="02"
               title="论文与研究"
               english="PUBLICATIONS & RESEARCH"
             />
@@ -276,7 +298,12 @@ export default function Homepage() {
 
             <div className="hybrid-publication-list">
               {publications.map((publication, index) => (
-                <article className="hybrid-publication" key={publication.id}>
+                <article
+                  className="hybrid-publication"
+                  id={`paper-${publication.id}`}
+                  key={publication.id}
+                  tabIndex={-1}
+                >
                   <div className={`hybrid-paper-media hybrid-paper-${publication.accent}`}>
                     {publication.image ? (
                       <Image
@@ -326,7 +353,7 @@ export default function Homepage() {
           </section>
 
           <section className="hybrid-panel" id="hybrid-experience">
-            <PanelHeading title="工作与实习经历" english="EXPERIENCE" />
+            <PanelHeading index="03" title="工作与实习经历" english="EXPERIENCE" />
             <div className="hybrid-experience-list">
               {experience.map((item, index) => (
                 <article key={item.organization}>
@@ -396,7 +423,7 @@ export default function Homepage() {
           </section>
 
           <section className="hybrid-panel" id="hybrid-awards">
-            <PanelHeading title="竞赛与荣誉" english="COMPETITIONS & AWARDS" />
+            <PanelHeading index="04" title="竞赛与荣誉" english="COMPETITIONS & AWARDS" />
             <div className="hybrid-awards-section">
               <div className="hybrid-award-list">
                 {awards.map((award, index) => (

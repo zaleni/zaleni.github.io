@@ -49,7 +49,7 @@ export const news = [
 ];
 
 export const researchOverview =
-  "这些工作围绕一个共同问题展开：如何让机器人理解空间与物理变化，并将已有经验泛化到新的任务、场景和机器人本体。研究涵盖 WAM、Human–Robot Mutual Imitation、Latent Foresight 与高效模型部署，也包括早期在视觉学习与弱监督分割上的探索。";
+  "我的研究主要关注机器人如何理解空间与物理变化，并把已有经验迁移到新的任务、场景与机器人本体。围绕这一目标，我的工作涉及 VLA、WAM、Human–Robot Mutual Imitation、Latent Foresight 与高效模型部署，也包括早期在视觉学习和弱监督分割方向的探索。";
 
 export const publications = [
   {

@@ -24,9 +24,9 @@ export const metadata: Metadata = {
   creator: "Jiahao Jiang",
   alternates: { canonical: "/" },
   icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
+    icon: "/nuclear.png",
+    shortcut: "/nuclear.png",
+    apple: "/nuclear.png",
   },
   openGraph: {
     type: "website",
@@ -34,13 +34,13 @@ export const metadata: Metadata = {
     title: "江佳浩｜具身智能算法研究",
     description: "同济大学硕士 · 上海人工智能实验室 Research Intern · VLA / WAM 基础模型 · 大模型 Infra",
     siteName: "江佳浩的学术个人主页",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "江佳浩｜具身智能算法研究个人主页" }],
+    images: [{ url: "/og-art.png", width: 1200, height: 630, alt: "江佳浩｜具身智能研究图谱个人主页" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "江佳浩｜具身智能算法研究",
     description: "同济大学硕士 · 上海人工智能实验室 Research Intern · VLA / WAM 基础模型 · 大模型 Infra",
-    images: ["/og.png"],
+    images: ["/og-art.png"],
   },
 };
 
