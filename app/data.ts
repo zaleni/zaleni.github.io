@@ -253,7 +253,7 @@ export const education = [
     school: "同济大学",
     detail: "电子与信息工程学院 · 电子信息硕士",
     note: "导师：宋井宽教授",
-    logo: "https://xxgk.tongji.edu.cn/themes/124/userfiles/images/2020/11/5/650/duy147mnqmcailf.png",
+    logo: "/logos/tongji.png",
     logoAlt: "同济大学校徽",
   },
   {
@@ -261,7 +261,7 @@ export const education = [
     school: "南京航空航天大学",
     detail: "自动化学院 · 自动化学士 · 卓越计划",
     note: "专业排名 11 / 204 · 前 6%",
-    logo: "https://nuaa.edu.cn/_upload/article/images/23/c5/fe0e593e4be58505b05bc1940aff/cd8aa9a1-72ab-4830-a115-7d653d333b0e.jpg",
+    logo: "/logos/nuaa.jpg",
     logoAlt: "南京航空航天大学校徽",
   },
 ];

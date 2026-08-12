@@ -1,7 +1,7 @@
 "use client";
 
 import type { PointerEvent, ReactNode } from "react";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 
 type HolographicTicketProps = {
   children: ReactNode;
@@ -20,6 +20,13 @@ type PointerPosition = {
   y: number;
 };
 
+type PendingPointer = {
+  ticket: HTMLElement;
+  clientX: number;
+  clientY: number;
+  pointerId: number;
+};
+
 const HOVER_SHIFT_X = 0.4;
 const HOVER_SHIFT_Y = 0.3;
 const HOVER_ROTATE_X = 2;
@@ -32,9 +39,6 @@ const DRAG_ROTATE_Y = 4.5;
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
-
-const prefersReducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function setHologramPosition(
   ticket: HTMLElement,
@@ -80,6 +84,29 @@ export default function HolographicTicket({
   label,
 }: HolographicTicketProps) {
   const dragState = useRef<DragState | null>(null);
+  const motionPreference = useRef<MediaQueryList | null>(null);
+  const pendingPointer = useRef<PendingPointer | null>(null);
+  const pointerFrame = useRef<number | null>(null);
+
+  const prefersReducedMotion = () => {
+    motionPreference.current ??= window.matchMedia("(prefers-reduced-motion: reduce)");
+    return motionPreference.current.matches;
+  };
+
+  const cancelPendingPointer = () => {
+    pendingPointer.current = null;
+    if (pointerFrame.current !== null) {
+      window.cancelAnimationFrame(pointerFrame.current);
+      pointerFrame.current = null;
+    }
+  };
+
+  useEffect(() => () => {
+    pendingPointer.current = null;
+    if (pointerFrame.current !== null) {
+      window.cancelAnimationFrame(pointerFrame.current);
+    }
+  }, []);
 
   const handlePointerDown = (event: PointerEvent<HTMLElement>) => {
     const target = event.target as Element;
@@ -88,6 +115,7 @@ export default function HolographicTicket({
     if (dragState.current || prefersReducedMotion()) return;
 
     event.preventDefault();
+    cancelPendingPointer();
     dragState.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -103,30 +131,53 @@ export default function HolographicTicket({
     const drag = dragState.current;
     if (prefersReducedMotion()) return;
     if (!drag && event.pointerType !== "mouse") return;
+    if (drag && drag.pointerId !== event.pointerId) return;
+    if (drag) event.preventDefault();
 
-    const pointerPosition = setHologramPosition(ticket, event.clientX, event.clientY);
-    if (!drag) {
-      setHoverTransform(ticket, pointerPosition);
-      return;
-    }
-    if (drag.pointerId !== event.pointerId) return;
+    pendingPointer.current = {
+      ticket,
+      clientX: event.clientX,
+      clientY: event.clientY,
+      pointerId: event.pointerId,
+    };
+    if (pointerFrame.current !== null) return;
 
-    event.preventDefault();
-    const deltaX = clamp(event.clientX - drag.startX, -DRAG_LIMIT, DRAG_LIMIT);
-    const deltaY = clamp(event.clientY - drag.startY, -DRAG_LIMIT, DRAG_LIMIT);
-    const normalizedX = deltaX / DRAG_LIMIT;
-    const normalizedY = deltaY / DRAG_LIMIT;
+    pointerFrame.current = window.requestAnimationFrame(() => {
+      pointerFrame.current = null;
+      const pointer = pendingPointer.current;
+      pendingPointer.current = null;
+      if (!pointer) return;
 
-    ticket.style.setProperty("--ticket-shift-x", `${deltaX * DRAG_SHIFT_X}px`);
-    ticket.style.setProperty("--ticket-shift-y", `${deltaY * DRAG_SHIFT_Y}px`);
-    ticket.style.setProperty("--ticket-rotate-x", `${normalizedY * -DRAG_ROTATE_X}deg`);
-    ticket.style.setProperty("--ticket-rotate-y", `${normalizedX * DRAG_ROTATE_Y}deg`);
+      const activeDrag = dragState.current;
+      if (activeDrag && activeDrag.pointerId !== pointer.pointerId) return;
+
+      const pointerPosition = setHologramPosition(
+        pointer.ticket,
+        pointer.clientX,
+        pointer.clientY,
+      );
+      if (!activeDrag) {
+        setHoverTransform(pointer.ticket, pointerPosition);
+        return;
+      }
+
+      const deltaX = clamp(pointer.clientX - activeDrag.startX, -DRAG_LIMIT, DRAG_LIMIT);
+      const deltaY = clamp(pointer.clientY - activeDrag.startY, -DRAG_LIMIT, DRAG_LIMIT);
+      const normalizedX = deltaX / DRAG_LIMIT;
+      const normalizedY = deltaY / DRAG_LIMIT;
+
+      pointer.ticket.style.setProperty("--ticket-shift-x", `${deltaX * DRAG_SHIFT_X}px`);
+      pointer.ticket.style.setProperty("--ticket-shift-y", `${deltaY * DRAG_SHIFT_Y}px`);
+      pointer.ticket.style.setProperty("--ticket-rotate-x", `${normalizedY * -DRAG_ROTATE_X}deg`);
+      pointer.ticket.style.setProperty("--ticket-rotate-y", `${normalizedX * DRAG_ROTATE_Y}deg`);
+    });
   };
 
   const finishDrag = (event: PointerEvent<HTMLElement>, resetHologram = false) => {
     const drag = dragState.current;
     if (!drag || drag.pointerId !== event.pointerId) return;
 
+    cancelPendingPointer();
     dragState.current = null;
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
@@ -142,6 +193,7 @@ export default function HolographicTicket({
       data-holographic-ticket="true"
       onLostPointerCapture={(event) => {
         if (dragState.current?.pointerId === event.pointerId) {
+          cancelPendingPointer();
           dragState.current = null;
           resetTicket(event.currentTarget);
         }
@@ -149,7 +201,10 @@ export default function HolographicTicket({
       onPointerCancel={(event) => finishDrag(event, true)}
       onPointerDown={handlePointerDown}
       onPointerLeave={(event) => {
-        if (!dragState.current) resetTicket(event.currentTarget);
+        if (!dragState.current) {
+          cancelPendingPointer();
+          resetTicket(event.currentTarget);
+        }
       }}
       onPointerMove={handlePointerMove}
       onPointerUp={(event) => finishDrag(event)}

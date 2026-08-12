@@ -1,4 +1,4 @@
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- static export serves pre-sized assets; native images avoid a redundant client chunk. */
 import HolographicTicket from "./holographic-ticket";
 import type { Locale } from "./i18n";
 import ResearchAtlas from "./research-atlas";
@@ -89,7 +89,7 @@ function ExperienceVideoLocalized({ media, locale }: { media: ExperienceMedia; l
       <video
         controls
         playsInline
-        preload="metadata"
+        preload="none"
         poster={media.poster}
         aria-label={media.caption}
       >
@@ -144,13 +144,14 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
               <small className="hybrid-ticket-drag-hint" aria-hidden="true">DRAG ↔</small>
             </div>
             <div className="hybrid-photo">
-              <Image
+              <img
                 src="/avatar.png"
                 alt={isEnglish ? "Portrait of Jiahao Jiang" : "江佳浩的个人照片"}
                 width={264}
                 height={384}
-                sizes="(max-width: 820px) 150px, 230px"
-                priority
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
               />
             </div>
 
@@ -207,15 +208,13 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
               {pageEducation.map((item) => (
                 <article key={item.school}>
                   <div className="hybrid-school-logo">
-                    <Image
+                    <img
                       src={item.logo}
                       alt={item.logoAlt}
                       width={56}
                       height={56}
-                      sizes="44px"
                       loading="lazy"
-                      referrerPolicy="no-referrer"
-                      unoptimized
+                      decoding="async"
                     />
                   </div>
                   <div className="hybrid-education-copy">
@@ -264,13 +263,12 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
               aria-label={isEnglish ? "Jiahao Jiang — back to About" : "江佳浩，返回关于我"}
             >
               <span className="hybrid-nav-mark" aria-hidden="true">
-                <Image
+                <img
                   src="/nuclear.png"
                   alt=""
                   width={40}
                   height={40}
-                  sizes="40px"
-                  priority
+                  decoding="async"
                 />
               </span>
               <span className="hybrid-nav-brand-copy">
@@ -337,12 +335,13 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
                 >
                   <div className={`hybrid-paper-media hybrid-paper-${publication.accent}`}>
                     {publication.image ? (
-                      <Image
+                      <img
                         src={publication.image}
                         alt={publication.imageAlt}
                         width={320}
                         height={190}
-                        sizes="(max-width: 680px) 100vw, 255px"
+                        loading="lazy"
+                        decoding="async"
                       />
                     ) : (
                       <div className="hybrid-paper-placeholder">
@@ -393,12 +392,13 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
                     <div className="hybrid-experience-identity">
                       {item.logo && (
                         <span className="hybrid-experience-logo">
-                          <Image
+                          <img
                             src={item.logo}
                             alt={item.logoAlt}
                             width={217}
                             height={128}
-                            sizes="96px"
+                            loading="lazy"
+                            decoding="async"
                           />
                         </span>
                       )}
@@ -520,7 +520,9 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
               </nav>
             </div>
 
-            <i className="hybrid-contact-rings" aria-hidden="true" />
+            <i className="hybrid-contact-rings" aria-hidden="true">
+              <i />
+            </i>
           </section>
 
           <footer className="hybrid-footer">

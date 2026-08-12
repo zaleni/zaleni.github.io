@@ -88,13 +88,7 @@ export default function SectionNavLinks({ locale }: { locale: Locale }) {
 
   const languageHref = (targetLocale: Locale) => {
     const sectionHash = `#${activeId}`;
-
-    if (targetLocale === "zh") return `/${sectionHash}`;
-
-    const englishPath = typeof window !== "undefined" && window.location.hostname === "localhost"
-      ? "/en"
-      : localePath(targetLocale);
-    return `${englishPath}${sectionHash}`;
+    return `${localePath(targetLocale)}${sectionHash}`;
   };
 
   return (

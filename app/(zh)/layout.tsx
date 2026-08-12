@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     canonical: "/",
     languages: {
       "zh-CN": "/",
-      en: "/en.html",
+      en: "/en/",
     },
   },
   openGraph: {

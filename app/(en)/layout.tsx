@@ -9,15 +9,15 @@ export const metadata: Metadata = {
   description:
     "Academic homepage of Jiahao Jiang, a master's student at Tongji University and a research intern at Shanghai AI Laboratory, working on VLA models, World-Action Models, robot learning, and foundation-model training infrastructure.",
   alternates: {
-    canonical: "/en.html",
+    canonical: "/en/",
     languages: {
       "zh-CN": "/",
-      en: "/en.html",
+      en: "/en/",
     },
   },
   openGraph: {
     type: "website",
-    url: "/en.html",
+    url: "/en/",
     title: "Jiahao Jiang | Embodied AI Research",
     description:
       "Tongji University master's student · Research Intern at Shanghai AI Laboratory · VLA and World-Action Models · Robot learning · Foundation-model training infrastructure",

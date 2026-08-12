@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. Chinese is served at `/` by default, with a fully localized English version at `/en` (exported as `/en.html` for GitHub Pages).
+Open `http://localhost:3000`. Chinese is served at `/` by default, with a fully localized English version at `/en/`.
 
 ## Production build
 

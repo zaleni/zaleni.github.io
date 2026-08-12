@@ -54,6 +54,7 @@ export default function ResearchAtlas({ locale }: { locale: Locale }) {
   const [activeId, setActiveId] = useState<ResearchFieldId>("wam");
   const [hasInteracted, setHasInteracted] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [isPageVisible, setIsPageVisible] = useState(true);
   const activeField = researchFields.find((field) => field.id === activeId) ?? researchFields[0];
   const statusLabel = hasInteracted
     ? locale === "zh" ? "MANUAL · 已暂停" : "MANUAL · AUTO-ROTATION PAUSED"
@@ -62,9 +63,17 @@ export default function ResearchAtlas({ locale }: { locale: Locale }) {
       : locale === "zh" ? "AUTO 03S · 点击即停" : "AUTO · 3S · CLICK TO PAUSE";
 
   useEffect(() => {
+    const updateVisibility = () => setIsPageVisible(!document.hidden);
+    updateVisibility();
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => document.removeEventListener("visibilitychange", updateVisibility);
+  }, []);
+
+  useEffect(() => {
     if (
       hasInteracted
       || isHovered
+      || !isPageVisible
       || window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       return;
@@ -78,7 +87,7 @@ export default function ResearchAtlas({ locale }: { locale: Locale }) {
     }, 3_000);
 
     return () => window.clearInterval(interval);
-  }, [hasInteracted, isHovered]);
+  }, [hasInteracted, isHovered, isPageVisible]);
 
   const selectField = (fieldId: ResearchFieldId) => {
     setHasInteracted(true);

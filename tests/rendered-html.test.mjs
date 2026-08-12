@@ -60,6 +60,8 @@ test("exports the final academic homepage at the site root", async () => {
   assert.match(html, /InternVLA-A2 核心研发/);
   assert.match(html, /src="\/videos\/a1_5\.mp4"/);
   assert.match(html, /src="\/videos\/boundless-large-model\.mp4"/);
+  assert.match(html, /<video[^>]*preload="none"/);
+  assert.doesNotMatch(html, /<video[^>]*preload="metadata"/);
   assert.match(html, /kind="captions"/);
   assert.match(html, /100\+ 支队伍中获得总榜第 4/);
   assert.match(html, /专业排名 11 \/ 204 · 前 6%/);
@@ -68,11 +70,14 @@ test("exports the final academic homepage at the site root", async () => {
   assert.match(html, /class="hybrid-nav-brand"/);
   assert.match(html, /class="hybrid-nav-mark"/);
   assert.match(html, /src="\/nuclear\.png"/);
+  assert.match(html, /src="\/logos\/tongji\.png"/);
+  assert.match(html, /src="\/logos\/nuaa\.jpg"/);
+  assert.doesNotMatch(html, /src="https:\/\/(?:xxgk\.tongji\.edu\.cn|nuaa\.edu\.cn)/);
   assert.match(html, /PROFILE \/ 2026/);
   assert.match(html, /aria-current="location"/);
   assert.match(html, /class="hybrid-language-switch"/);
   assert.match(html, /class="hybrid-language-switch"[\s\S]*class="hybrid-nav-links"/);
-  assert.match(html, /href="\/en\.html#hybrid-about"/);
+  assert.match(html, /href="\/en\/#hybrid-about"/);
   assert.match(html, /hrefLang="en"|hreflang="en"/i);
   assert.match(html, />CN<\/a>/);
   assert.match(html, />EN<\/a>/);
@@ -94,14 +99,14 @@ test("exports the final academic homepage at the site root", async () => {
 });
 
 test("exports a fully localized English homepage", async () => {
-  const html = await readFile(new URL("en.html", output), "utf8");
+  const html = await readFile(new URL("en/index.html", output), "utf8");
 
   assert.match(html, /<html lang="en">/);
   assert.match(html, /<title>Jiahao Jiang \| Embodied AI Research<\/title>/);
   assert.match(html, /lang="en" data-locale="en"/);
-  assert.match(html, /rel="canonical" href="https:\/\/zaleni\.github\.io\/en\.html"/);
+  assert.match(html, /rel="canonical" href="https:\/\/zaleni\.github\.io\/en\/"/);
   assert.match(html, /hrefLang="zh-CN" href="https:\/\/zaleni\.github\.io"/i);
-  assert.match(html, /hrefLang="en" href="https:\/\/zaleni\.github\.io\/en\.html"/i);
+  assert.match(html, /hrefLang="en" href="https:\/\/zaleni\.github\.io\/en\/"/i);
   assert.match(html, /Skip to main content/);
   assert.match(html, /About Me/);
   assert.match(html, /Publications &amp; Research|Publications & Research/);
@@ -121,14 +126,17 @@ test("exports a fully localized English homepage", async () => {
   assert.doesNotMatch(html, /工作与实习经历|竞赛与荣誉|研究交流与合作|中文内容概览/);
 });
 
-test("ships all public media and responsive accessibility styles", async () => {
-  const [css, atlasSource, ticketSource, navSource, a15Video, boundlessVideo] = await Promise.all([
+test("ships optimized public media and responsive accessibility styles", async () => {
+  const [css, atlasSource, ticketSource, navSource, a15Video, boundlessVideo, nuclearIcon, a15Poster, boundlessPoster] = await Promise.all([
     readFile(new URL("app/homepage.css", root), "utf8"),
     readFile(new URL("app/research-atlas.tsx", root), "utf8"),
     readFile(new URL("app/holographic-ticket.tsx", root), "utf8"),
     readFile(new URL("app/section-nav-links.tsx", root), "utf8"),
     stat(new URL("videos/a1_5.mp4", output)),
     stat(new URL("videos/boundless-large-model.mp4", output)),
+    stat(new URL("nuclear.png", output)),
+    stat(new URL("videos/a1_5-poster.jpg", output)),
+    stat(new URL("videos/boundless-large-model-poster.jpg", output)),
   ]);
 
   await Promise.all([
@@ -143,6 +151,8 @@ test("ships all public media and responsive accessibility styles", async () => {
     access(new URL("papers/cfquant.png", output)),
     access(new URL("papers/wheat.png", output)),
     access(new URL("logos/shanghai-ai-lab.webp", output)),
+    access(new URL("logos/tongji.png", output)),
+    access(new URL("logos/nuaa.jpg", output)),
     access(new URL("videos/a1_5-poster.jpg", output)),
     access(new URL("videos/boundless-large-model-poster.jpg", output)),
     access(new URL("videos/a1_5-overview.zh-CN.vtt", output)),
@@ -154,6 +164,11 @@ test("ships all public media and responsive accessibility styles", async () => {
 
   assert.ok(a15Video.size > 20_000_000);
   assert.ok(boundlessVideo.size > 12_000_000);
+  assert.ok(nuclearIcon.size < 100_000);
+  assert.ok(a15Poster.size < 120_000);
+  assert.ok(boundlessPoster.size < 80_000);
+  assert.doesNotMatch(css, /backdrop-filter/);
+  assert.doesNotMatch(css, /\.hybrid-site::before\s*\{[^}]*mix-blend-mode/s);
   assert.match(css, /\.hybrid-grid/);
   assert.match(css, /\.hybrid-nav-brand/);
   assert.match(css, /\.hybrid-nav-mark img/);
@@ -175,6 +190,9 @@ test("ships all public media and responsive accessibility styles", async () => {
   assert.match(css, /@keyframes hybrid-atlas-trace/);
   assert.match(css, /@keyframes hybrid-atlas-node-pulse/);
   assert.match(css, /@keyframes hybrid-atlas-arrow-cue/);
+  assert.match(css, /@keyframes hybrid-contact-ring-sweep/);
+  assert.match(css, /@property --contact-pulse-radius/);
+  assert.match(css, /\.hybrid-contact-rings > i\s*\{[^}]*animation:\s*hybrid-contact-ring-sweep/s);
   assert.match(css, /\.hybrid-atlas-link-infra\s*\{[^}]*width:\s*45%[^}]*rotate\(58deg\)/s);
   assert.match(css, /\.hybrid-panel-index/);
   assert.match(css, /--ticket-notch-y:\s*42px/);
@@ -228,7 +246,9 @@ test("ships all public media and responsive accessibility styles", async () => {
   assert.match(ticketSource, /DRAG_LIMIT = 24/);
   assert.match(ticketSource, /DRAG_ROTATE_X = 3\.5/);
   assert.match(ticketSource, /DRAG_ROTATE_Y = 4\.5/);
-  assert.match(ticketSource, /setHoverTransform\(ticket, pointerPosition\)/);
+  assert.match(ticketSource, /setHoverTransform\(pointer\.ticket, pointerPosition\)/);
+  assert.match(ticketSource, /window\.requestAnimationFrame/);
+  assert.match(ticketSource, /window\.cancelAnimationFrame/);
   assert.match(ticketSource, /closest\("\.hybrid-card-code"\)/);
   assert.match(ticketSource, /prefers-reduced-motion: reduce/);
   assert.match(ticketSource, /event\.pointerType !== "mouse"/);
@@ -243,10 +263,12 @@ test("ships all public media and responsive accessibility styles", async () => {
 });
 
 test("keeps only the production route and is configured for GitHub Pages", async () => {
-  const [workflow, nextConfig, gitignore, sitemap, robots] = await Promise.all([
+  const [workflow, nextConfig, gitignore, packageJson, aliasScript, sitemap, robots] = await Promise.all([
     readFile(new URL(".github/workflows/deploy-pages.yml", root), "utf8"),
     readFile(new URL("next.config.ts", root), "utf8"),
     readFile(new URL(".gitignore", root), "utf8"),
+    readFile(new URL("package.json", root), "utf8"),
+    readFile(new URL("scripts/create-static-aliases.mjs", root), "utf8"),
     readFile(new URL("sitemap.xml", output), "utf8"),
     readFile(new URL("robots.txt", output), "utf8"),
   ]);
@@ -265,7 +287,9 @@ test("keeps only the production route and is configured for GitHub Pages", async
   assert.match(nextConfig, /unoptimized: true/);
   assert.match(gitignore, /\/\.pnpm-store\//);
   assert.match(gitignore, /pnpm-lock\.yaml/);
+  assert.match(packageJson, /node scripts\/create-static-aliases\.mjs/);
+  assert.match(aliasScript, /copyFile\(englishFile, new URL\("index\.html", englishDirectory\)\)/);
   assert.match(sitemap, /https:\/\/zaleni\.github\.io\//);
-  assert.match(sitemap, /https:\/\/zaleni\.github\.io\/en\.html/);
+  assert.match(sitemap, /https:\/\/zaleni\.github\.io\/en\//);
   assert.match(robots, /Sitemap: https:\/\/zaleni\.github\.io\/sitemap\.xml/);
 });
