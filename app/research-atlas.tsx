@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Locale } from "./i18n";
 
 const researchFields = [
   {
@@ -8,11 +9,13 @@ const researchFields = [
     index: "01",
     short: "WAM",
     eyebrow: "WORLD–ACTION MODELING",
-    title: "在行动前，先推演世界",
-    description:
-      "联合建模环境的未来演化与动作生成，让未来二维视觉和三维空间状态成为当前决策的训练信号。",
+    title: { zh: "在行动前，先推演世界", en: "Reason about the world before acting" },
+    description: {
+      zh: "联合建模环境的未来演化与动作生成，让未来二维视觉和三维空间状态成为当前决策的训练信号。",
+      en: "Jointly model future world dynamics and action generation, using predicted 2D observations and 3D spatial states as training signals for current decisions.",
+    },
     tags: ["3D WORLD", "LATENT FORESIGHT"],
-    paper: "查看 WSA₁",
+    paper: { zh: "查看 WSA₁", en: "View WSA₁" },
     target: "#paper-wsa1",
   },
   {
@@ -20,11 +23,13 @@ const researchFields = [
     index: "02",
     short: "VLA",
     eyebrow: "GENERALIZABLE POLICY",
-    title: "让理解最终落到行动",
-    description:
-      "以视觉、语言和机器人状态为条件学习连续动作策略，关注多任务控制、跨本体迁移与真实机器人验证。",
+    title: { zh: "让理解最终落到行动", en: "Turn understanding into action" },
+    description: {
+      zh: "以视觉、语言和机器人状态为条件学习连续动作策略，关注多任务控制、跨本体迁移与真实机器人验证。",
+      en: "Learn continuous control policies conditioned on vision, language, and robot state, with an emphasis on multi-task control, cross-embodiment transfer, and real-robot evaluation.",
+    },
     tags: ["CROSS-EMBODIMENT", "ROBOT LEARNING"],
-    paper: "查看 InternVLA-A1.5",
+    paper: { zh: "查看 InternVLA-A1.5", en: "View InternVLA-A1.5" },
     target: "#paper-internvla",
   },
   {
@@ -32,27 +37,29 @@ const researchFields = [
     index: "03",
     short: "INFRA",
     eyebrow: "TRAIN & DEPLOY",
-    title: "让基础模型真正跑起来",
-    description:
-      "围绕数据流水线、分布式训练、优化器与低比特部署，构建可复现、可扩展、可高效推理的模型系统。",
+    title: { zh: "让基础模型真正跑起来", en: "Make foundation models work in practice" },
+    description: {
+      zh: "围绕数据流水线、分布式训练、优化器与低比特部署，构建可复现、可扩展、可高效推理的模型系统。",
+      en: "Build reproducible and scalable systems for data processing, distributed training, optimizer evaluation, and efficient low-bit deployment.",
+    },
     tags: ["TRAINING SYSTEMS", "LOW-BIT PTQ"],
-    paper: "查看 CFQuant",
+    paper: { zh: "查看 CFQuant", en: "View CFQuant" },
     target: "#paper-quantization",
   },
 ] as const;
 
 type ResearchFieldId = (typeof researchFields)[number]["id"];
 
-export default function ResearchAtlas() {
+export default function ResearchAtlas({ locale }: { locale: Locale }) {
   const [activeId, setActiveId] = useState<ResearchFieldId>("wam");
   const [hasInteracted, setHasInteracted] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const activeField = researchFields.find((field) => field.id === activeId) ?? researchFields[0];
   const statusLabel = hasInteracted
-    ? "MANUAL · 已暂停"
+    ? locale === "zh" ? "MANUAL · 已暂停" : "MANUAL · AUTO-ROTATION PAUSED"
     : isHovered
-      ? "PAUSED / HOVER"
-      : "AUTO 03S · 点击即停";
+      ? locale === "zh" ? "PAUSED / HOVER" : "PAUSED · HOVER"
+      : locale === "zh" ? "AUTO 03S · 点击即停" : "AUTO · 3S · CLICK TO PAUSE";
 
   useEffect(() => {
     if (
@@ -99,7 +106,11 @@ export default function ResearchAtlas() {
       </header>
 
       <div className="hybrid-atlas-body">
-        <div className="hybrid-atlas-constellation" role="group" aria-label="选择研究方向">
+        <div
+          className="hybrid-atlas-constellation"
+          role="group"
+          aria-label={locale === "zh" ? "选择研究方向" : "Select a research area"}
+        >
           <div className="hybrid-atlas-links" aria-hidden="true">
             <i className="hybrid-atlas-link hybrid-atlas-link-wam" />
             <i className="hybrid-atlas-link hybrid-atlas-link-vla" />
@@ -135,13 +146,13 @@ export default function ResearchAtlas() {
         >
           <span className="hybrid-atlas-index" aria-hidden="true">{activeField.index}</span>
           <small>{activeField.eyebrow}</small>
-          <h3>{activeField.title}</h3>
-          <p>{activeField.description}</p>
-          <ul aria-label="研究关键词">
+          <h3>{activeField.title[locale]}</h3>
+          <p>{activeField.description[locale]}</p>
+          <ul aria-label={locale === "zh" ? "研究关键词" : "Research keywords"}>
             {activeField.tags.map((tag) => <li key={tag}>{tag}</li>)}
           </ul>
           <a href={activeField.target} onClick={focusRepresentativeWork}>
-            {activeField.paper} <span aria-hidden="true">↓</span>
+            {activeField.paper[locale]} <span aria-hidden="true">↓</span>
           </a>
         </article>
       </div>

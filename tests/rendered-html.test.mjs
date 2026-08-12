@@ -70,6 +70,13 @@ test("exports the final academic homepage at the site root", async () => {
   assert.match(html, /src="\/nuclear\.png"/);
   assert.match(html, /PROFILE \/ 2026/);
   assert.match(html, /aria-current="location"/);
+  assert.match(html, /class="hybrid-language-switch"/);
+  assert.match(html, /class="hybrid-language-switch"[\s\S]*class="hybrid-nav-links"/);
+  assert.match(html, /href="\/en\.html#hybrid-about"/);
+  assert.match(html, /hrefLang="en"|hreflang="en"/i);
+  assert.match(html, />CN<\/a>/);
+  assert.match(html, />EN<\/a>/);
+  assert.match(html, /aria-current="page"[^>]*>CN<\/a>/);
   assert.doesNotMatch(html, />JJ</);
   assert.match(html, /data-holographic-ticket="true"/);
   assert.match(html, /DRAG ↔/);
@@ -84,6 +91,34 @@ test("exports the final academic homepage at the site root", async () => {
   assert.doesNotMatch(html, /个人贡献|结果与验证/);
   assert.doesNotMatch(html, /182-6009-6233|zalen1|A1 Group|推免/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Building your site/);
+});
+
+test("exports a fully localized English homepage", async () => {
+  const html = await readFile(new URL("en.html", output), "utf8");
+
+  assert.match(html, /<html lang="en">/);
+  assert.match(html, /<title>Jiahao Jiang \| Embodied AI Research<\/title>/);
+  assert.match(html, /lang="en" data-locale="en"/);
+  assert.match(html, /rel="canonical" href="https:\/\/zaleni\.github\.io\/en\.html"/);
+  assert.match(html, /hrefLang="zh-CN" href="https:\/\/zaleni\.github\.io"/i);
+  assert.match(html, /hrefLang="en" href="https:\/\/zaleni\.github\.io\/en\.html"/i);
+  assert.match(html, /Skip to main content/);
+  assert.match(html, /About Me/);
+  assert.match(html, /Publications &amp; Research|Publications & Research/);
+  assert.match(html, /I am currently a master(?:&#x27;|')s student at/);
+  assert.match(html, /Physical Intelligence Center/);
+  assert.match(html, /Reason about the world before acting/);
+  assert.match(html, /AUTO · 3S · CLICK TO PAUSE/);
+  assert.match(html, /Constraint-free Post-training Quantization for Low-bit Transformer/);
+  assert.match(html, /67\.21% average zero-shot accuracy across six tasks/);
+  assert.match(html, /Jul 2026 — Present/);
+  assert.match(html, /Competitions &amp; Awards|Competitions & Awards/);
+  assert.match(html, /Research Discussions &amp; Collaboration|Research Discussions & Collaboration/);
+  assert.match(html, /src="\/videos\/a1_5-overview\.en\.vtt"/);
+  assert.match(html, /srcLang="en"|srclang="en"/i);
+  assert.match(html, /href="\/#hybrid-about"/);
+  assert.match(html, /aria-current="page"[^>]*>EN<\/a>/);
+  assert.doesNotMatch(html, /工作与实习经历|竞赛与荣誉|研究交流与合作|中文内容概览/);
 });
 
 test("ships all public media and responsive accessibility styles", async () => {
@@ -112,6 +147,8 @@ test("ships all public media and responsive accessibility styles", async () => {
     access(new URL("videos/boundless-large-model-poster.jpg", output)),
     access(new URL("videos/a1_5-overview.zh-CN.vtt", output)),
     access(new URL("videos/boundless-large-model-overview.zh-CN.vtt", output)),
+    access(new URL("videos/a1_5-overview.en.vtt", output)),
+    access(new URL("videos/boundless-large-model-overview.en.vtt", output)),
     access(new URL(".nojekyll", output)),
   ]);
 
@@ -125,6 +162,8 @@ test("ships all public media and responsive accessibility styles", async () => {
   assert.doesNotMatch(css, /\.hybrid-inline-phrase/);
   assert.match(css, /\.hybrid-lab-label\s*\{[^}]*display:\s*inline-block[^}]*white-space:\s*nowrap/s);
   assert.match(css, /\.hybrid-nav-links a\[aria-current="location"\]/);
+  assert.match(css, /\.hybrid-language-switch/);
+  assert.match(css, /\.hybrid-language-switch a\[aria-current="page"\]/);
   assert.doesNotMatch(css, /\.hybrid-site:has\(#hybrid-publications:target\)/);
   assert.match(css, /\.hybrid-photo\s*\{[^}]*width:\s*min\(100%, 150px\)/s);
   assert.match(css, /\.hybrid-skip/);
@@ -199,6 +238,8 @@ test("ships all public media and responsive accessibility styles", async () => {
   assert.match(navSource, /addEventListener\("hashchange", scheduleUpdate\)/);
   assert.match(navSource, /addEventListener\("pageshow", scheduleUpdate\)/);
   assert.match(navSource, /aria-current=\{isActive \? "location" : undefined\}/);
+  assert.match(navSource, /hrefLang=\{targetLocale === "zh" \? "zh-CN" : "en"\}/);
+  assert.match(navSource, /aria-current=\{locale === targetLocale \? "page" : undefined\}/);
 });
 
 test("keeps only the production route and is configured for GitHub Pages", async () => {
@@ -225,5 +266,6 @@ test("keeps only the production route and is configured for GitHub Pages", async
   assert.match(gitignore, /\/\.pnpm-store\//);
   assert.match(gitignore, /pnpm-lock\.yaml/);
   assert.match(sitemap, /https:\/\/zaleni\.github\.io\//);
+  assert.match(sitemap, /https:\/\/zaleni\.github\.io\/en\.html/);
   assert.match(robots, /Sitemap: https:\/\/zaleni\.github\.io\/sitemap\.xml/);
 });

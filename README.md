@@ -1,6 +1,6 @@
 # Jiahao Jiang — Personal Homepage
 
-An original, Chinese-first academic homepage for Jiahao Jiang (江佳浩), focused on embodied AI, VLA/WAM foundation models, large-model infrastructure, and robot learning.
+An original, Chinese-first bilingual academic homepage for Jiahao Jiang (江佳浩), focused on embodied AI, VLA/WAM foundation models, training and deployment infrastructure, and robot learning.
 
 ## Local development
 
@@ -9,7 +9,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. The final homepage is served directly at `/`.
+Open `http://localhost:3000`. Chinese is served at `/` by default, with a fully localized English version at `/en` (exported as `/en.html` for GitHub Pages).
 
 ## Production build
 

@@ -318,3 +318,219 @@ export const awards = [
     href: "https://arxiv.org/abs/2512.11874",
   },
 ];
+
+export const englishProfile = {
+  ...profile,
+  name: profile.englishName,
+  role: "Embodied AI Research",
+  focus: "VLA & World-Action Models · Training & Deployment Infrastructure",
+  university: "Tongji University",
+  degree: "M.Eng. in Electronic Information",
+  graduation: "Expected Mar 2027",
+  current: "Shanghai AI Laboratory",
+  currentRole: "Research Intern · Physical Intelligence Center",
+  location: "Shanghai, China",
+};
+
+export const englishResearchOverview =
+  "My research asks how robots can reason about spatial and physical change, then transfer prior experience to new tasks, scenes, and embodiments. I work on VLA and WAM foundation models, human-robot mutual imitation, latent foresight, and efficient model deployment, building on earlier work in visual learning and semi-supervised semantic segmentation.";
+
+export const englishPublications = [
+  {
+    ...publications[0],
+    description: [
+      "Most robot foundation models predict actions directly from 2D observations and language instructions, without explicitly modeling how those actions will change the 3D world. WSA₁ asks whether a robot can anticipate future spatial states before acting, so that predicted world changes and action generation constrain one another.",
+      "WSA₁ introduces 3D-centric World-Spatial-Action modeling, jointly connecting future 2D visual observations, future 3D world states, and continuous actions. The framework learns spatial regularities from large-scale, heterogeneous demonstrations and transfers them across tasks and robot embodiments.",
+      "WSA₁ reaches 93.1% success on RoboTwin 2.0 and 98.2% on LIBERO, while improving real-world robot-control performance by 20% on average over representative baselines. Built around WSA₁, our team placed 4th overall—and 1st among university teams—in the CVPR 2026 RoboChallenge.",
+    ],
+    imageAlt: "Overview of the WSA₁ model",
+    links: [
+      { label: "Paper", href: "https://arxiv.org/abs/2607.03941" },
+      { label: "Project", href: "https://zaleni.github.io/WSA1/" },
+      { label: "Code", href: "https://github.com/zaleni/WSA" },
+      { label: "Models", href: "https://huggingface.co/collections/zaleni/wsa1" },
+      { label: "RoboChallenge", href: "https://robochallenge.ai/competition/cvpr" },
+    ],
+  },
+  {
+    ...publications[1],
+    description: [
+      "Human videos and simulated robot data offer scalable sources for VLA pre-training, yet differences in viewpoint, appearance, and embodiment make this experience difficult to transfer directly to real robots. MiVLA begins with the behavioral structure shared by human hands and robot arms, bringing human and robot demonstrations into a unified pre-training framework.",
+      "Through human-robot mutual imitation and bidirectional alignment between their action spaces, MiVLA learns transferable behavioral representations across embodiments. The behavioral fidelity of real human video and the task diversity of simulation therefore complement one another, improving generalization to new viewpoints, visual domains, and robot platforms.",
+    ],
+    imageAlt: "Overview of human-robot mutual imitation in MiVLA",
+    links: [
+      { label: "Paper", href: publications[1].links[0].href },
+      { label: "arXiv", href: "https://arxiv.org/abs/2512.15411" },
+      { label: "Models", href: "https://huggingface.co/Jingkuan/MiVLA" },
+    ],
+  },
+  {
+    ...publications[2],
+    authorsBefore: "Haoxiang Ma, Junhao Cai, Xiaoxu Xu, …, ",
+    self: "Jiahao Jiang",
+    authorsAfter: ", et al.",
+    description: [
+      "A unified VLA model must preserve the semantic priors of a pretrained vision-language model while also learning physical dynamics and continuous control. Pixel-level future prediction can introduce objective interference and substantial inference cost, so InternVLA-A1.5 organizes understanding, foresight, and action as complementary capabilities with clearly separated roles.",
+      "Built on a native VLM backbone, the model continues learning visual question answering and subtask prediction while a lightweight unified expert generates continuous actions. A small set of latent queries distills task-relevant future information during training; the video-generation branch is removed at inference, preserving complex-instruction understanding, long-horizon execution, and real-time control.",
+    ],
+    imageAlt: "Overview of the InternVLA-A1.5 model",
+    links: [
+      { label: "Paper", href: "https://arxiv.org/abs/2607.04988" },
+      { label: "Project", href: "https://internrobotics.github.io/internvla-a15.github.io/" },
+      { label: "Code", href: "https://github.com/InternRobotics/InternVLA-A-series" },
+    ],
+  },
+  {
+    ...publications[3],
+    title: "Constraint-free Post-training Quantization for Low-bit Transformer",
+    authorsBefore: "",
+    self: "Jiahao Jiang",
+    authorsAfter: ", Peng Yin, Xuanhan Wang, Pengpeng Zeng, Jingkuan Song",
+    venue: "Accepted by Acta Automatica Sinica, 2026",
+    description: [
+      "The long-tailed Softmax and GeLU activations in Transformers are difficult to represent at low bit widths with uniformly spaced or Log2-constrained quantization levels, making clipping and rounding errors hard to balance. CFQuant removes structural constraints on activation quantization intervals and uses Lloyd-Max iterations to learn quantization values and decision boundaries from a small calibration set, without model retraining.",
+      "CFQuant further introduces an efficient scale-shift algorithm (ESA) to reduce the distribution shift between calibration and inference, together with lookup-table matrix multiplication (MM-LUT) for efficient low-bit computation. At W4/A4, Qwen3-8B achieves 67.21% average zero-shot accuracy across six tasks, 25.49 percentage points above PrefixQuant; on DeiT-S, deployment experiments deliver about 8× model compression and 3.7× end-to-end speedup.",
+    ],
+    imageAlt: "Overview of the CFQuant constraint-free post-training quantization framework",
+  },
+  {
+    ...publications[4],
+    description: [
+      "Wheat-head segmentation is challenged by limited annotations, shifts in acquisition conditions, and accumulated noise in pseudo-labels. Developed for the Global Wheat competition, this work studies how unlabeled data can be used more effectively to build semantic-segmentation models that remain robust in complex field imagery.",
+      "The method combines a SegFormer backbone with two-stage hybrid training, extensive augmentation, and an iterative teacher-student self-training loop that progressively refines pseudo-labels and expands effective supervision. Its emphasis on systematic data use and training design also offers a transferable recipe for other vision tasks with scarce annotations.",
+    ],
+    imageAlt: "Method and qualitative results for wheat-head semantic segmentation",
+    links: [
+      { label: "Paper", href: "https://arxiv.org/abs/2512.11874" },
+      { label: "Workshop", href: "https://cvppa2025.github.io/proceedings/" },
+    ],
+  },
+] satisfies typeof publications;
+
+export const englishExperience = [
+  {
+    ...experience.at(0)!,
+    period: "Jul 2026 — Present",
+    organization: "Shanghai AI Laboratory",
+    role: "Research Intern · Physical Intelligence Center",
+    logoAlt: "Shanghai AI Laboratory logo",
+    media: {
+      ...experience[0].media,
+      captions: "/videos/a1_5-overview.en.vtt",
+      caption: "InternVLA-A1.5 · Model Overview",
+    },
+    points: [
+      "Contribute to the architecture, training methods, and experimental iteration of the next-generation InternVLA-A2 model.",
+      "Study Muon for VLA/MoT training across convergence, throughput, memory use, and downstream performance.",
+      "Build an automated annotation pipeline for embodied pre-training data and contribute to real-robot deployment and demos for InternVLA-A1.5.",
+    ],
+    detailedPoints: [
+      {
+        title: "Core R&D for InternVLA-A2",
+        body: "Contribute to the next generation of VLA/WAM foundation models, including model architecture and training-method design, implementation, and experimental validation across pre-training, fine-tuning, and evaluation.",
+      },
+      {
+        title: "Muon Optimizer Study",
+        body: "Evaluate Muon for VLA and Mixture-of-Transformers training through controlled AdamW/Muon parameter grouping and ablations, measuring convergence, throughput, GPU-memory use, and downstream performance.",
+      },
+      {
+        title: "Automated Embodied-Data Annotation",
+        body: "Build a VLM-based pipeline for subtask segmentation and hierarchical semantic annotation of embodied pre-training data, with data cleaning, quality assurance, and training-format conversion.",
+      },
+      {
+        title: "Real-Robot Validation for InternVLA-A1.5",
+        body: "Contribute to deployment, testing, and iterative task optimization on real robot-manipulation experiments, including result verification.",
+      },
+      {
+        title: "Physical Demo",
+        body: "Design and build an InternVLA-A1.5 physical demo that turns model capabilities into a reproducible real-robot presentation.",
+      },
+    ],
+  },
+  {
+    ...experience.at(1)!,
+    period: "Mar 2025 — Dec 2025",
+    organization: "上海码极客人工智能科技有限公司",
+    role: "Algorithm Engineer · Embodied AI",
+    media: {
+      ...experience[1].media,
+      captions: "/videos/boundless-large-model-overview.en.vtt",
+      caption: "Multimodal Dual-Arm Collaboration System · Project Demo",
+    },
+    project: {
+      title: "Multimodal Dual-Arm “Brain–Cerebellum” Collaboration System",
+      body: "Built a multimodal dual-arm system for intelligent service scenarios, coupling LLM/VLM reasoning with VLA control. The LLM/VLM stack interprets visual and natural-language inputs and decomposes complex instructions into executable atomic tasks; the VLA maps those tasks to robot-arm action sequences. I fine-tuned PaliGemma2-3B with LLaMA-Factory for task decomposition, integrated Whisper and CosyVoice for speech interaction, and connected model services, dual-arm control, and execution feedback through ROS, HTTP, and multiprocessing communication for latency-controlled human-robot collaboration.",
+      outcome: "Outputs: one first-author software copyright registration and one first-author patent application accepted for examination.",
+    },
+    points: [
+      "Built a multimodal dual-arm system coupling LLM/VLM planning with VLA control.",
+      "Fine-tuned PaliGemma2-3B with LLaMA-Factory and integrated Whisper, CosyVoice, and the ROS execution stack.",
+      "Produced one first-author software copyright registration and one first-author patent application accepted for examination.",
+    ],
+  },
+];
+
+export const englishEducation = [
+  {
+    ...education[0],
+    period: "Sep 2024 — Mar 2027 (expected)",
+    school: "Tongji University",
+    detail: "College of Electronic and Information Engineering · M.Eng. in Electronic Information",
+    note: "Advisor: Prof. Jingkuan Song",
+    logoAlt: "Tongji University emblem",
+  },
+  {
+    ...education[1],
+    period: "Sep 2020 — Jun 2024",
+    school: "Nanjing University of Aeronautics and Astronautics",
+    detail: "College of Automation Engineering · B.Eng. in Automation · Excellence Program",
+    note: "Ranked 11 / 204 · Top 6%",
+    logoAlt: "Nanjing University of Aeronautics and Astronautics emblem",
+  },
+] satisfies typeof education;
+
+export const englishAwards = [
+  {
+    ...awards[0],
+    result: "4 / 100+ · 1st among university teams",
+    event: "CVPR 2026 Workshop · GigaBrain Challenge · Real-Robot Track",
+    competition:
+      "RoboChallenge is the real-robot evaluation track of the CVPR 2026 GigaBrain Challenge. Conducted through fully online evaluation on Table30 V2, it requires a single model to complete more than 20 diverse manipulation tasks, jointly testing perception, decision-making, control, and cross-task generalization.",
+    achievement:
+      "The MagicBot team competed with WSA₁ as its core model, placing 4th overall among more than 100 teams and 1st among university teams.",
+    stats: [
+      { label: "Overall", value: "4 / 100+" },
+      { label: "University teams", value: "1st" },
+      { label: "Real-robot tasks", value: "20+" },
+    ],
+    linkLabel: "Official leaderboard",
+  },
+  {
+    ...awards[1],
+    result: "3rd place · Official score 89.3",
+    event: "CVPR 2026 Workshop · GigaBrain Challenge · Simulation Track",
+    competition:
+      "The RoboTwin Track evaluates the generalization of VLA models in simulation across more than 50 bimanual manipulation tasks and five robot platforms, emphasizing complex multi-task control and cross-embodiment generalization.",
+    achievement:
+      "The MagicBot team competed with WSA₁ and placed 3rd in the track with an official score of 89.3.",
+    stats: [
+      { label: "Placement", value: "3rd" },
+      { label: "Official score", value: "89.3" },
+    ],
+    linkLabel: "Official leaderboard",
+  },
+  {
+    ...awards[2],
+    competition:
+      "The competition focused on pixel-level semantic segmentation of wheat organs under challenging field conditions. With 1,096 annotated and 52,078 unlabeled images, it emphasized fine-grained recognition and cross-environment generalization under limited supervision.",
+    achievement:
+      "Our solution placed 2nd among 142 participants with a test mIoU of 0.7099. The work was subsequently published as a first-author extended abstract at the ICCV 2025 CVPPA Workshop.",
+    stats: [
+      { label: "Placement", value: "2 / 142" },
+      { label: "Test mIoU", value: "0.7099" },
+      { label: "Publication", value: "ICCV CVPPA" },
+    ],
+    linkLabel: "View paper",
+  },
+] satisfies typeof awards;

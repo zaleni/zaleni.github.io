@@ -1,32 +1,19 @@
-import type { Metadata, Viewport } from "next";
-import "./globals.css";
-import "./homepage.css";
+import type { Metadata } from "next";
+import "../globals.css";
+import "../homepage.css";
+import { sharedMetadata, siteViewport } from "../site-metadata";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://zaleni.github.io"),
+  ...sharedMetadata,
   title: "江佳浩｜具身智能算法研究",
   description:
     "江佳浩的学术个人主页：同济大学硕士、上海人工智能实验室研究实习生，研究方向为 VLA / WAM 基础模型与大模型 Infra。",
-  keywords: [
-    "Jiahao Jiang",
-    "江佳浩",
-    "Embodied AI",
-    "Vision-Language-Action",
-    "World-Action Model",
-    "WAM",
-    "World-Spatial-Action Model",
-    "Large-model Infrastructure",
-    "Robot Learning",
-    "WSA1",
-    "Tongji University",
-  ],
-  authors: [{ name: "Jiahao Jiang", url: "https://github.com/zaleni" }],
-  creator: "Jiahao Jiang",
-  alternates: { canonical: "/" },
-  icons: {
-    icon: "/nuclear.png",
-    shortcut: "/nuclear.png",
-    apple: "/nuclear.png",
+  alternates: {
+    canonical: "/",
+    languages: {
+      "zh-CN": "/",
+      en: "/en.html",
+    },
   },
   openGraph: {
     type: "website",
@@ -34,6 +21,8 @@ export const metadata: Metadata = {
     title: "江佳浩｜具身智能算法研究",
     description: "同济大学硕士 · 上海人工智能实验室 Research Intern · VLA / WAM 基础模型 · 大模型 Infra",
     siteName: "江佳浩的学术个人主页",
+    locale: "zh_CN",
+    alternateLocale: ["en_US"],
     images: [{ url: "/og-art.png", width: 1200, height: 630, alt: "江佳浩｜具身智能研究图谱个人主页" }],
   },
   twitter: {
@@ -44,14 +33,9 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  themeColor: "#f2efe7",
-  colorScheme: "light",
-};
+export const viewport = siteViewport;
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function ChineseRootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="zh-CN">
       <body>{children}</body>

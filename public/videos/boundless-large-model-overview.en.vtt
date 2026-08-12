@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00.000 --> 00:28.000
+The project develops a multimodal dual-arm collaboration system for intelligent service scenarios.
+
+00:28.000 --> 01:05.000
+LLM and VLM components interpret visual, textual, and spoken inputs and decompose them into atomic tasks; a VLA model maps those tasks to robot-arm action sequences.
+
+01:05.000 --> 01:42.900
+Whisper, CosyVoice, ROS, HTTP, and multiprocessing connect task planning, execution, and feedback into an end-to-end system.
