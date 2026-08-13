@@ -210,7 +210,8 @@ test("ships optimized public media and responsive accessibility styles", async (
   assert.match(css, /\.hybrid-card-code::after\s*\{[^}]*rgba\(29, 30, 27, \.46\) 0 7px/s);
   assert.match(css, /\.hybrid-profile-card:focus-within::before/);
   assert.match(css, /\.hybrid-panel-heading h2\s*\{[^}]*font-size:\s*clamp\(29px, 2\.8vw, 34px\)/s);
-  assert.match(css, /\.hybrid-experience-heading time\s*\{[^}]*color:\s*var\(--hybrid-red-text\)[^}]*font:\s*700 clamp\(15px, 1\.2vw, 17px\)/s);
+  assert.match(css, /\.hybrid-experience-heading time\s*\{[^}]*color:\s*var\(--item-accent\)[^}]*font:\s*700 clamp\(15px, 1\.2vw, 17px\)/s);
+  assert.match(css, /\.hybrid-award-item:nth-child\(3\)\s*\{[^}]*rgba\(236, 203, 84, \.09\)[^}]*rgba\(255, 248, 219, \.28\)/s);
   assert.match(css, /font-variant-numeric:\s*tabular-nums/);
   assert.match(css, /--hybrid-red-text: #b63a2c/);
   assert.match(css, /scroll-margin-top: 88px/);
