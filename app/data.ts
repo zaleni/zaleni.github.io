@@ -7,7 +7,7 @@ export const profile = {
   degree: "电子信息硕士",
   graduation: "预计 2027.03 毕业",
   current: "上海人工智能实验室",
-  currentRole: "Research Intern · 物理智能中心",
+  currentRole: "Research Intern · 物理智能中心 · 具身智能算法 · A1 Group",
   location: "上海",
   birthday: "2001 / 09 / 10",
   email: "zaleni233@outlook.com",
@@ -162,7 +162,7 @@ export const experience = [
   {
     period: "2026.07 — 至今",
     organization: "上海人工智能实验室",
-    role: "Research Intern · 物理智能中心",
+    role: "Research Intern · 物理智能中心 · 具身智能算法 · A1 Group",
     logo: "/logos/shanghai-ai-lab.webp",
     logoAlt: "上海人工智能实验室 Logo",
     media: {
@@ -174,30 +174,27 @@ export const experience = [
     },
     project: null,
     points: [
-      "参与下一代 InternVLA-A2 模型架构、训练方法与实验迭代。",
-      "研究 Muon 在 VLA / MoT 训练中的收敛、吞吐、显存和下游表现。",
-      "构建具身预训练数据自动标注 pipeline，并参与 InternVLA-A1.5 真机部署与 Demo。",
+      "负责下一代通用具身基础模型 InternVLA-A2 核心研发，主要负责模型架构和训练方法的设计、实现与实验验证。",
+      "开展训练策略研究与系统优化，覆盖 AdamW / Muon 混合优化、MoT 多损失梯度动态与 FSDP2 分布式训练。",
+      "研发大规模具身训练数据自动化构建 Pipeline，支持 VLM 标注、生成式轨迹转换与人机 In-Context Learning 数据对构建。",
+      "参与 InternVLA-A1.5 真机验证与部署，负责 Demo 设计与构建，并作为论文共同作者。",
     ],
     detailedPoints: [
       {
-        title: "InternVLA-A2 核心研发",
-        body: "参与下一代 VLA / WAM 基础模型研发，负责模型架构与训练方法的设计、实现和实验验证，持续推进预训练、微调与评测流程迭代。",
+        title: "InternVLA-A 系列基础模型研发",
+        body: "负责下一代通用具身基础模型 InternVLA-A2 核心研发，主要负责模型架构和训练方法的设计、实现与实验验证，推进模型预训练、微调及评测流程的迭代。",
       },
       {
-        title: "Muon 优化器研究",
-        body: "研究 Muon 在 VLA 与 MoT 训练中的适用性，搭建 AdamW / Muon 参数分组和消融流程，从收敛性、训练吞吐、显存占用及下游性能等维度评估配置。",
+        title: "训练 Infra",
+        body: "开展训练策略研究工作与系统优化，设计 AdamW / Muon 混合优化及参数分组策略，分析 MoT 多损失梯度动态，并优化 FSDP2 分布式训练、显存占用与训练吞吐，提升训练稳定性与资源利用率。",
       },
       {
-        title: "具身数据自动标注",
-        body: "构建具身预训练数据自动标注 pipeline，基于 VLM 完成 subtask 切分与层级语义标注，并完善数据清洗、质量检查和训练格式转换流程。",
+        title: "数据构建",
+        body: "负责研发大规模具身训练数据自动化构建 Pipeline，基于 VLM 全自动完成具身视频的任务解析、精确的 subtask 切分与层级 Caption 语义标注；通过图像生成和视频生成模型将机器人轨迹转换为任务对齐的第一视角人类示范，构建人机 In-Context Learning 数据对。",
       },
       {
         title: "InternVLA-A1.5 真机验证",
-        body: "参与真机实验测试与结果验证，协助完成模型在真实操作任务中的部署、测试和任务迭代优化。",
-      },
-      {
-        title: "实体 Demo",
-        body: "负责 InternVLA-A1.5 实体 Demo 的方案设计与搭建，推动模型能力转化为可展示、可复现的真机演示。",
+        body: "参与 InternVLA-A1.5 真机实验测试与结果验证，协助完成模型在真机操作任务中的部署、测试及任务迭代优化，并负责 Demo 演示的设计与构建；InternVLA-A1.5 论文共同作者。",
       },
     ],
   },
@@ -328,7 +325,7 @@ export const englishProfile = {
   degree: "M.Eng. in Electronic Information",
   graduation: "Expected Mar 2027",
   current: "Shanghai AI Laboratory",
-  currentRole: "Research Intern · Physical Intelligence Center",
+  currentRole: "Research Intern · Physical Intelligence Center · Embodied AI Algorithms · A1 Group",
   location: "Shanghai, China",
 };
 
@@ -413,7 +410,7 @@ export const englishExperience = [
     ...experience.at(0)!,
     period: "Jul 2026 — Present",
     organization: "Shanghai AI Laboratory",
-    role: "Research Intern · Physical Intelligence Center",
+    role: "Research Intern · Physical Intelligence Center · Embodied AI Algorithms · A1 Group",
     logoAlt: "Shanghai AI Laboratory logo",
     media: {
       ...experience[0].media,
@@ -421,30 +418,27 @@ export const englishExperience = [
       caption: "InternVLA-A1.5 · Model Overview",
     },
     points: [
-      "Contribute to the architecture, training methods, and experimental iteration of the next-generation InternVLA-A2 model.",
-      "Study Muon for VLA/MoT training across convergence, throughput, memory use, and downstream performance.",
-      "Build an automated annotation pipeline for embodied pre-training data and contribute to real-robot deployment and demos for InternVLA-A1.5.",
+      "Lead core R&D for InternVLA-A2, with primary responsibility for model-architecture and training-method design, implementation, and experimental validation.",
+      "Develop training strategies and system optimizations spanning AdamW/Muon hybrid optimization, MoT multi-loss gradient dynamics, and FSDP2 distributed training.",
+      "Build an automated large-scale embodied-data pipeline for VLM annotation, generative trajectory conversion, and paired human-robot in-context learning data.",
+      "Validate and deploy InternVLA-A1.5 on real robots, design its demo, and contribute as a paper co-author.",
     ],
     detailedPoints: [
       {
-        title: "Core R&D for InternVLA-A2",
-        body: "Contribute to the next generation of VLA/WAM foundation models, including model architecture and training-method design, implementation, and experimental validation across pre-training, fine-tuning, and evaluation.",
+        title: "InternVLA-A Foundation Models",
+        body: "Lead core R&D for the next-generation generalist embodied foundation model InternVLA-A2, with primary responsibility for model-architecture and training-method design, implementation, and experimental validation while advancing its pre-training, fine-tuning, and evaluation pipelines.",
       },
       {
-        title: "Muon Optimizer Study",
-        body: "Evaluate Muon for VLA and Mixture-of-Transformers training through controlled AdamW/Muon parameter grouping and ablations, measuring convergence, throughput, GPU-memory use, and downstream performance.",
+        title: "Training Infrastructure",
+        body: "Research training strategies and optimize the system stack: design an AdamW/Muon hybrid optimizer and parameter-grouping strategy, analyze multi-loss gradient dynamics in MoT, and optimize FSDP2 distributed training, memory use, and throughput to improve stability and resource utilization.",
       },
       {
-        title: "Automated Embodied-Data Annotation",
-        body: "Build a VLM-based pipeline for subtask segmentation and hierarchical semantic annotation of embodied pre-training data, with data cleaning, quality assurance, and training-format conversion.",
+        title: "Large-Scale Embodied Data Pipeline",
+        body: "Develop an automated pipeline for large-scale embodied training data. A VLM parses tasks, performs precise subtask segmentation, and produces hierarchical captions; image- and video-generation models then convert robot trajectories into task-aligned egocentric human demonstrations, creating paired human-robot in-context learning data.",
       },
       {
         title: "Real-Robot Validation for InternVLA-A1.5",
-        body: "Contribute to deployment, testing, and iterative task optimization on real robot-manipulation experiments, including result verification.",
-      },
-      {
-        title: "Physical Demo",
-        body: "Design and build an InternVLA-A1.5 physical demo that turns model capabilities into a reproducible real-robot presentation.",
+        body: "Contribute to InternVLA-A1.5 real-robot testing and result validation, support deployment, testing, and iterative task optimization, and take responsibility for demo design and construction; co-author of the InternVLA-A1.5 paper.",
       },
     ],
   },

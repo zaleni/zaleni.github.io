@@ -57,7 +57,13 @@ test("exports the final academic homepage at the site root", async () => {
   assert.match(html, /Pseudo-Label Refinement for Robust Wheat Head Segmentation/);
   assert.match(html, /src="\/papers\/cfquant\.png"/);
 
-  assert.match(html, /InternVLA-A2 核心研发/);
+  assert.match(html, /InternVLA-A 系列基础模型研发/);
+  assert.match(html, /Research Intern · 物理智能中心 · 具身智能算法 · A1 Group/);
+  assert.match(html, /AdamW \/ Muon 混合优化/);
+  assert.match(html, /FSDP2 分布式训练/);
+  assert.match(html, /图像生成和视频生成模型/);
+  assert.match(html, /人机 In-Context Learning 数据对/);
+  assert.match(html, /InternVLA-A1\.5 论文共同作者/);
   assert.match(html, /src="\/videos\/a1_5\.mp4"/);
   assert.match(html, /src="\/videos\/boundless-large-model\.mp4"/);
   assert.match(html, /<video[^>]*preload="none"/);
@@ -94,7 +100,7 @@ test("exports the final academic homepage at the site root", async () => {
   assert.doesNotMatch(html, /暂无公开 overview 图/);
   assert.doesNotMatch(html, /招聘速览|能力闭环|如果你正在寻找/);
   assert.doesNotMatch(html, /个人贡献|结果与验证/);
-  assert.doesNotMatch(html, /182-6009-6233|zalen1|A1 Group|推免/);
+  assert.doesNotMatch(html, /182-6009-6233|zalen1|推免/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Building your site/);
 });
 
@@ -112,6 +118,12 @@ test("exports a fully localized English homepage", async () => {
   assert.match(html, /Publications &amp; Research|Publications & Research/);
   assert.match(html, /I am currently a master(?:&#x27;|')s student at/);
   assert.match(html, /Physical Intelligence Center/);
+  assert.match(html, /Embodied AI Algorithms · A1 Group/);
+  assert.match(html, /AdamW\/Muon hybrid optimizer/);
+  assert.match(html, /FSDP2 distributed training/);
+  assert.match(html, /image- and video-generation models/);
+  assert.match(html, /human-robot in-context learning data/);
+  assert.match(html, /co-author of the InternVLA-A1\.5 paper/);
   assert.match(html, /Reason about the world before acting/);
   assert.match(html, /AUTO · 3S · CLICK TO PAUSE/);
   assert.match(html, /Constraint-free Post-training Quantization for Low-bit Transformer/);
