@@ -2,7 +2,7 @@
   "name": "jiahao-jiang-homepage",
   "version": "0.1.0",
   "private": true,
-  "description": "Academic homepage for Jiahao Jiang — embodied AI, VLA/WAM foundation models, large-model infrastructure, and robot learning.",
+  "description": "Academic homepage for Jiahao Jiang — generalist embodied AI, VLA/WAM foundation models, large-scale embodied pre-training, and robot learning.",
   "engines": {
     "node": ">=22.13.0"
   },

@@ -1,6 +1,6 @@
 # Jiahao Jiang — Personal Homepage
 
-An original, Chinese-first bilingual academic homepage for Jiahao Jiang (江佳浩), focused on embodied AI, VLA/WAM foundation models, training and deployment infrastructure, and robot learning.
+An original, Chinese-first bilingual academic homepage for Jiahao Jiang (江佳浩), focused on generalist embodied AI algorithms, VLA/WAM foundation models, and large-scale embodied pre-training.
 
 ## Local development
 
@@ -32,19 +32,21 @@ This repository assumes a user-site URL (`https://zaleni.github.io/`). If it is 
 ## Content notes
 
 - Public paper, project, code, model, and competition links were checked against first-party sources.
-- The public homepage intentionally omits the phone number and WeChat ID contained in the source résumé.
-- The source résumé is ignored by Git and is not copied into `public/`; add a sanitized version later if a downloadable CV is desired.
+- The public homepage intentionally omits private contact details (phone number, WeChat ID, and birth date).
+- The source résumé is ignored by Git and is not copied into `public/`.
 
 ## Design
 
-The public site uses an editorial academic layout with a warm paper palette,
-compact profile rail, evidence-first publication entries, project video cards,
-and responsive desktop/mobile compositions.
+The public site uses a restrained warm-paper editorial academic layout with a
+compact profile & education rail, scannable publication entries with zoomable
+overview figures, project video cards, one-click email copy, and responsive
+desktop/mobile compositions.
 
 ## Publication thumbnail sources
 
 - WSA₁: official repository `assets/overview.png`
-- MiVLA: Figure 1 from the official arXiv HTML version
+- SageVLA-A2: Figure 1 from `arXiv:2612.06090`
 - InternVLA-A1.5: official project-page teaser
+- MiVLA: Figure 1 from the official arXiv HTML version
 - CFQuant: Figure 4(b) from the accepted Acta Automatica Sinica manuscript
 - Wheat segmentation: qualitative results from the official arXiv HTML version

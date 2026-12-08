@@ -1,7 +1,7 @@
 :root {
   color-scheme: light;
   font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
 
 * {
@@ -10,22 +10,22 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 92px;
-  background: #f2efe7;
+  scroll-padding-top: 84px;
+  background: #f6f3ec;
 }
 
 body {
   margin: 0;
   overflow-x: hidden;
-  color: #1d1e1b;
-  background: #f2efe7;
+  color: #1c1d1a;
+  background: #f6f3ec;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  color: #1d1e1b;
-  background: #d9ecea;
+  color: #1c1d1a;
+  background: #d7e7e8;
 }
 
 a {
@@ -39,6 +39,13 @@ video {
   max-width: 100%;
 }
 
+button {
+  font: inherit;
+  color: inherit;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 }

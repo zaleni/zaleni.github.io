@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- static export serves pre-sized assets; native images avoid a redundant client chunk. */
-import HolographicTicket from "./holographic-ticket";
+import CopyEmailButton from "./copy-email-button";
 import type { Locale } from "./i18n";
-import ResearchAtlas from "./research-atlas";
+import PaperFigure from "./paper-figure";
 import SectionNavLinks from "./section-nav-links";
 import {
   awards,
@@ -16,6 +16,7 @@ import {
   profile,
   publications,
   researchOverview,
+  type ExperienceMedia,
 } from "./data";
 
 const externalProps = {
@@ -43,49 +44,34 @@ const personSchema = {
     "Embodied artificial intelligence",
     "Vision-language-action models",
     "World-action models",
+    "Unified autoregressive reasoning",
+    "Large-scale embodied pre-training",
     "Robot learning",
-    "Large-model infrastructure",
   ],
 };
 
 function Arrow() {
-  return <span className="hybrid-arrow" aria-hidden="true">↗</span>;
+  return <span className="ed-arrow" aria-hidden="true">↗</span>;
 }
 
-function PanelHeading({
-  index,
+function SectionHeading({
   title,
-  english,
-  note,
+  subtitle,
 }: {
-  index: string;
   title: string;
-  english: string;
-  note?: string;
+  subtitle: string;
 }) {
   return (
-    <header className="hybrid-panel-heading">
-      <div>
-        <b className="hybrid-panel-index" aria-hidden="true">{index}</b>
-        <h2>{title}</h2>
-        <small>{english}</small>
-      </div>
-      {note && <p>{note}</p>}
+    <header className="ed-section-head">
+      <h2>{title}</h2>
+      <span>{subtitle}</span>
     </header>
   );
 }
 
-type ExperienceMedia = {
-  video: string;
-  poster: string;
-  captions: string;
-  caption: string;
-  duration: string;
-};
-
-function ExperienceVideoLocalized({ media, locale }: { media: ExperienceMedia; locale: Locale }) {
+function ExperienceVideo({ media, locale }: { media: ExperienceMedia; locale: Locale }) {
   return (
-    <figure className="hybrid-experience-media">
+    <figure className="ed-video-card">
       <video
         controls
         playsInline
@@ -108,8 +94,7 @@ function ExperienceVideoLocalized({ media, locale }: { media: ExperienceMedia; l
         {locale === "zh" ? "。" : "."}
       </video>
       <figcaption>
-        <span>PROJECT VIDEO</span>
-        <b>{media.caption}</b>
+        <span>{media.caption}</span>
         <small>{media.duration}</small>
       </figcaption>
     </figure>
@@ -126,250 +111,237 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
   const pageResearchOverview = isEnglish ? englishResearchOverview : researchOverview;
 
   return (
-    <main className="hybrid-site" lang={isEnglish ? "en" : "zh-CN"} data-locale={locale}>
+    <main className="ed-site" lang={isEnglish ? "en" : "zh-CN"} data-locale={locale}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
       />
-      <a className="hybrid-skip" href="#hybrid-about">
+      <a className="ed-skip" href="#about">
         {isEnglish ? "Skip to main content" : "跳到主要内容"}
       </a>
 
-      <div className="hybrid-grid">
-        <aside className="hybrid-profile-column">
-          <HolographicTicket className="hybrid-profile-card" label={isEnglish ? "Profile" : "个人资料"}>
-            <div className="hybrid-card-code">
-              <span>PROFILE / 01</span>
-              <i aria-hidden="true" />
-              <small className="hybrid-ticket-drag-hint" aria-hidden="true">DRAG ↔</small>
-            </div>
-            <div className="hybrid-photo">
-              <img
-                src="/avatar.png"
-                alt={isEnglish ? "Portrait of Jiahao Jiang" : "江佳浩的个人照片"}
-                width={264}
-                height={384}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </div>
+      <div className="ed-shell">
+        <aside className="ed-sidebar">
+          <section className="ed-card ed-profile-card" aria-label={isEnglish ? "Profile" : "个人资料"}>
+            <div className="ed-profile-header">
+              <div className="ed-avatar">
+                <img
+                  src="/avatar.png"
+                  alt={isEnglish ? "Portrait of Jiahao Jiang" : "江佳浩的个人照片"}
+                  width={264}
+                  height={384}
+                  loading="eager"
+                  fetchPriority="high"
+                  decoding="async"
+                />
+              </div>
 
-            <div className="hybrid-name">
-              <h1>{pageProfile.name}</h1>
-              <p>{isEnglish ? profile.name : pageProfile.englishName}</p>
-            </div>
-            <p className="hybrid-role">{pageProfile.role}</p>
-            <p className="hybrid-focus">{pageProfile.focus}</p>
-
-            <div className="hybrid-affiliation">
-              <article>
-                <small>CURRENT</small>
-                <b>{pageProfile.current}</b>
-                <span>{pageProfile.currentRole}</span>
-              </article>
-              <div className="hybrid-affiliation-meta">
-                <article>
-                  <small>LOCATION</small>
-                  <b>{pageProfile.location}</b>
-                </article>
-                <article>
-                  <small>BIRTH</small>
-                  <b>{isEnglish ? "Sep 10, 2001" : pageProfile.birthday}</b>
-                </article>
+              <div className="ed-identity">
+                <div className="ed-name-group">
+                  <h1>{pageProfile.name}</h1>
+                  <p>{isEnglish ? profile.name : pageProfile.englishName}</p>
+                </div>
+                <p className="ed-role">{pageProfile.role}</p>
+                <p className="ed-focus">{pageProfile.focus}</p>
               </div>
             </div>
 
-            <div className="hybrid-contact-list" aria-label={isEnglish ? "Contact details and profile links" : "联系方式和个人链接"}>
-              <a href={`mailto:${pageProfile.email}`}>
-                <span>{isEnglish ? "Email" : "邮箱"}</span><b>{pageProfile.email}</b>
+            <dl className="ed-meta-list">
+              <div>
+                <dt>{isEnglish ? "Current" : "当前"}</dt>
+                <dd>
+                  <strong>{pageProfile.current}</strong>
+                  <span>{pageProfile.currentRole}</span>
+                </dd>
+              </div>
+              <div>
+                <dt>{isEnglish ? "Affiliation" : "院校"}</dt>
+                <dd>
+                  <strong>{pageProfile.university}</strong>
+                  <span>
+                    {pageProfile.degree} · {pageProfile.graduation}
+                  </span>
+                </dd>
+              </div>
+              <div>
+                <dt>{isEnglish ? "Location" : "地点"}</dt>
+                <dd>
+                  <strong>{pageProfile.location}</strong>
+                </dd>
+              </div>
+            </dl>
+
+            <div className="ed-contact-links" aria-label={isEnglish ? "Contact details and profile links" : "联系方式与个人主页链接"}>
+              <div className="ed-email-row">
+                <a href={`mailto:${pageProfile.email}`}>
+                  <span>{isEnglish ? "Email" : "邮箱"}</span>
+                  <b>{pageProfile.email}</b>
+                </a>
+                <CopyEmailButton email={pageProfile.email} locale={locale} />
+              </div>
+              <a className="ed-link-row" href={pageProfile.github} {...externalProps}>
+                <span>GitHub</span>
+                <b>zaleni</b>
+                <Arrow />
               </a>
-              <a href={pageProfile.github} {...externalProps}>
-                <span>GitHub</span><b>zaleni</b><Arrow />
-              </a>
-              <a href={pageProfile.huggingFace} {...externalProps}>
-                <span>Hugging Face</span><b>zaleni</b><Arrow />
+              <a className="ed-link-row" href={pageProfile.huggingFace} {...externalProps}>
+                <span>Hugging Face</span>
+                <b>zaleni</b>
+                <Arrow />
               </a>
             </div>
+          </section>
 
-          </HolographicTicket>
-
-          <HolographicTicket className="hybrid-education-card" label={isEnglish ? "Education" : "教育经历"}>
-            <div className="hybrid-card-code">
-              <span>EDUCATION / 02</span>
-              <i aria-hidden="true" />
-              <small className="hybrid-ticket-drag-hint" aria-hidden="true">DRAG ↔</small>
-            </div>
-            <div className="hybrid-focus-heading">
+          <section className="ed-card ed-education-card" aria-label={isEnglish ? "Education" : "教育经历"}>
+            <div className="ed-side-head">
               <h2>{isEnglish ? "Education" : "教育经历"}</h2>
-              <span>EDUCATION</span>
+              <span>{isEnglish ? "ACADEMIC" : "EDUCATION"}</span>
             </div>
-            <div className="hybrid-side-education-list">
+
+            <div className="ed-edu-list">
               {pageEducation.map((item) => (
-                <article key={item.school}>
-                  <div className="hybrid-school-logo">
+                <article className="ed-edu-item" key={item.school}>
+                  <div className="ed-school-logo">
                     <img
                       src={item.logo}
                       alt={item.logoAlt}
-                      width={56}
-                      height={56}
+                      width={44}
+                      height={44}
                       loading="lazy"
                       decoding="async"
                     />
                   </div>
-                  <div className="hybrid-education-copy">
+                  <div className="ed-edu-copy">
                     <time>{item.period}</time>
                     <h3>{item.school}</h3>
                     <p>{item.detail}</p>
-                    {item.note && <span>{item.note}</span>}
+                    {item.advisor && <p className="ed-edu-advisor">{item.advisor}</p>}
+                    <p className="ed-edu-honors">{item.honors}</p>
                   </div>
                 </article>
               ))}
             </div>
-          </HolographicTicket>
-
-          <HolographicTicket className="hybrid-research-card" label={isEnglish ? "Research focus" : "研究方向"}>
-            <div className="hybrid-card-code">
-              <span>RESEARCH / 03</span>
-              <i aria-hidden="true" />
-              <small className="hybrid-ticket-drag-hint" aria-hidden="true">DRAG ↔</small>
-            </div>
-            <div className="hybrid-focus-heading">
-              <h2>{isEnglish ? "Research Focus" : "研究方向"}</h2>
-              <span>RESEARCH FOCUS</span>
-            </div>
-            <ol className="hybrid-focus-list">
-              <li>
-                <span>01</span>
-                <div><b>{isEnglish ? "VLA Foundation Models" : "VLA 基础模型"}</b><p>Generalist Policies · Cross-Embodiment Transfer · Robot Learning</p></div>
-              </li>
-              <li>
-                <span>02</span>
-                <div><b>{isEnglish ? "World-Action Models" : "WAM"}</b><p>2D / 3D Future Modeling · Continuous Action Generation</p></div>
-              </li>
-              <li>
-                <span>03</span>
-                <div><b>{isEnglish ? "Training & Deployment Infrastructure" : "大模型 Infra"}</b><p>Data Pipelines · Distributed Training · Optimizer Research</p></div>
-              </li>
-            </ol>
-          </HolographicTicket>
+          </section>
         </aside>
 
-        <div className="hybrid-content-column">
-          <nav className="hybrid-nav" aria-label={isEnglish ? "Page navigation" : "页面导航"}>
+        <div className="ed-main">
+          <nav className="ed-nav" aria-label={isEnglish ? "Page navigation" : "页面导航"}>
             <a
-              className="hybrid-nav-brand"
-              href="#hybrid-about"
+              className="ed-nav-brand"
+              href="#about"
               aria-label={isEnglish ? "Jiahao Jiang — back to About" : "江佳浩，返回关于我"}
             >
-              <span className="hybrid-nav-mark" aria-hidden="true">
-                <img
-                  src="/nuclear.png"
-                  alt=""
-                  width={40}
-                  height={40}
-                  decoding="async"
-                />
-              </span>
-              <span className="hybrid-nav-brand-copy">
-                <strong>{isEnglish ? "Jiahao Jiang" : "江佳浩"}</strong>
-                <small>PROFILE / 2026</small>
-              </span>
+              <strong>{isEnglish ? "Jiahao Jiang" : "江佳浩"}</strong>
+              <span>Embodied AI</span>
             </a>
             <SectionNavLinks locale={locale} />
           </nav>
 
-          <section className="hybrid-panel hybrid-about" id="hybrid-about">
-            <PanelHeading index="01" title={isEnglish ? "About Me" : "关于我"} english="ABOUT ME" />
-            <div className="hybrid-about-layout">
-              <div className="hybrid-about-copy">
-                {isEnglish ? (
-                  <>
-                    <p>
-                      I am currently a master&apos;s student at <strong>Tongji University</strong>, advised by Prof. <a className="hybrid-person-link" href="https://cs.tongji.edu.cn/info/1061/3722.htm" {...externalProps}>Jingkuan Song</a>, and expect to graduate in March 2027. I am also a research intern at <strong>Shanghai AI Laboratory</strong>, under the mentorship of <a className="hybrid-person-link" href="https://mahaoxiang822.github.io/" {...externalProps}>Haoxiang Ma</a>.
-                    </p>
-                    <p>
-                      My research focuses on <strong>vision-language-action models</strong>, <strong>World-Action Models</strong>, and training infrastructure for large-scale foundation models. I am particularly interested in jointly modeling world dynamics and action generation, as well as improving generalization across tasks, environments, and robot embodiments. My work spans Mixture-of-Transformers architectures, large-scale pre-training, embodied-data pipelines, distributed training, and evaluation and deployment in simulation and on real robots.
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <p>
-                      我目前是<strong>同济大学</strong>硕士研究生，师从
-                      <a className="hybrid-person-link" href="https://cs.tongji.edu.cn/info/1061/3722.htm" {...externalProps}>宋井宽</a>
-                      教授，27年毕业；同时在<strong>上海人工智能实验室</strong><strong className="hybrid-lab-label">（AI Lab）</strong>
-                      进行科研实习，mentor 为
-                      <a className="hybrid-person-link" href="https://mahaoxiang822.github.io/" {...externalProps}>马浩翔</a>
-                      研究员。
-                    </p>
-                    <p>
-                      我的研究聚焦<strong>VLA / WAM 基础模型</strong>与<strong>大模型 Infra</strong>，
-                      重点探索 world dynamics 与 action generation 的联合建模，以及模型在不同任务、
-                      场景和机器人本体间的泛化。相关工作覆盖 MoT 模型架构、大规模预训练、embodied data
-                      pipeline、distributed training，以及仿真 / 真机评测与部署。
-                    </p>
-                  </>
-                )}
-              </div>
+          <section className="ed-panel" id="about">
+            <SectionHeading
+              title={isEnglish ? "About Me" : "关于我"}
+              subtitle={isEnglish ? "INTRODUCTION" : "ABOUT ME"}
+            />
 
-              <ResearchAtlas locale={locale} />
+            <div className="ed-about-copy">
+              {isEnglish ? (
+                <>
+                  <p>
+                    I am a master&apos;s student in Electronic Information at{" "}
+                    <strong>Tongji University</strong>, advised by Prof.{" "}
+                    <a className="ed-inline-link" href="https://cs.tongji.edu.cn/info/1061/3722.htm" {...externalProps}>
+                      Jingkuan Song
+                    </a>
+                    , and expect to graduate in March 2027. I am currently a research intern in the{" "}
+                    <strong>Physical Intelligence Team, Shanghai AI Laboratory</strong>, mentored by{" "}
+                    <a className="ed-inline-link" href="https://mahaoxiang822.github.io/" {...externalProps}>
+                      Haoxiang Ma
+                    </a>
+                    .
+                  </p>
+                  <p>
+                    My research focuses on <strong>generalist embodied AI algorithms</strong>,{" "}
+                    <strong>VLA / World–Action foundation models</strong>, and{" "}
+                    <strong>large-scale embodied pre-training and data</strong>. I explore bidirectional 3D
+                    world–action modeling, unified autoregressive reasoning over long visual histories, and
+                    cross-embodiment generalization—spanning architecture design, 18K-hour multi-source data
+                    pipelines, large-scale pre-training, and real-robot deployment.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p>
+                    我是<strong>同济大学</strong>电子与信息工程学院硕士研究生，师从
+                    <a className="ed-inline-link" href="https://cs.tongji.edu.cn/info/1061/3722.htm" {...externalProps}>
+                      宋井宽
+                    </a>
+                    教授，预计 2027 年 3 月毕业；目前在<strong>上海人工智能实验室</strong>物理智能中心（Physical Intelligence Team）开展科研实习，指导老师为
+                    <a className="ed-inline-link" href="https://mahaoxiang822.github.io/" {...externalProps}>
+                      马浩翔
+                    </a>
+                    研究员。
+                  </p>
+                  <p>
+                    我的研究聚焦于<strong>通用具身智能算法</strong>、<strong>VLA / WAM 基础模型</strong>以及<strong>大规模具身预训练与数据</strong>，
+                    重点探索三维物理世界动态与动作生成的双向联合建模、长序列统一自回归推理，以及跨任务、跨场景与跨机器人本体的泛化能力。相关工作覆盖统一自回归与
+                    MoT 架构设计、万小时级多源具身数据构建、大规模预训练与后训练，以及多本体仿真评测与真机闭环部署。
+                  </p>
+                </>
+              )}
             </div>
-
           </section>
 
-          <section className="hybrid-panel hybrid-publications" id="hybrid-publications">
-            <PanelHeading
-              index="02"
+          <section className="ed-panel" id="publications">
+            <SectionHeading
               title={isEnglish ? "Publications & Research" : "论文与研究"}
-              english="PUBLICATIONS & RESEARCH"
+              subtitle={isEnglish ? "SELECTED WORK" : "PUBLICATIONS"}
             />
-            <p className="hybrid-research-overview">{pageResearchOverview}</p>
+            <p className="ed-lead">{pageResearchOverview}</p>
 
-            <div className="hybrid-publication-list">
-              {pagePublications.map((publication, index) => (
+            <div className="ed-pub-list">
+              {pagePublications.map((pub) => (
                 <article
-                  className="hybrid-publication"
-                  id={`paper-${publication.id}`}
-                  key={publication.id}
+                  className="ed-pub"
+                  id={`paper-${pub.id}`}
+                  key={pub.id}
                   tabIndex={-1}
                 >
-                  <div className={`hybrid-paper-media hybrid-paper-${publication.accent}`}>
-                    {publication.image ? (
-                      <img
-                        src={publication.image}
-                        alt={publication.imageAlt}
-                        width={320}
-                        height={190}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <div className="hybrid-paper-placeholder">
-                        <span>{isEnglish ? "No public overview figure" : "暂无公开 overview 图"}</span>
-                        <small>TEXT-ONLY PUBLICATION ENTRY</small>
-                      </div>
-                    )}
-                    <b aria-hidden="true">0{index + 1}</b>
-                  </div>
+                  <PaperFigure
+                    src={pub.image}
+                    alt={pub.imageAlt}
+                    title={pub.title}
+                    locale={locale}
+                  />
 
-                  <div className="hybrid-paper-body">
-                    <div className="hybrid-paper-meta">
-                      <span>{publication.venue}</span>
+                  <div className="ed-pub-body">
+                    <div className="ed-pub-badges">
+                      <span className="ed-venue-tag">{pub.venue}</span>
+                      {pub.roleTag && <span className="ed-role-tag">{pub.roleTag}</span>}
+                      {pub.secondaryMeta && <span className="ed-meta-note">{pub.secondaryMeta}</span>}
                     </div>
-                    <h3>{publication.title}</h3>
-                    <p className="hybrid-authors">
-                      {publication.authorsBefore}
-                      <strong>{publication.self}</strong>
-                      {publication.authorsAfter}
+
+                    <h3>{pub.title}</h3>
+
+                    <p className="ed-authors">
+                      {pub.authorsBefore}
+                      <strong>{pub.self}</strong>
+                      {pub.authorsAfter}
+                      {pub.authorNote && <span className="ed-author-note"> ({pub.authorNote})</span>}
                     </p>
-                    <div className="hybrid-paper-description">
-                      {publication.description.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
-                      ))}
-                    </div>
-                    {publication.links.length > 0 && (
-                      <div className="hybrid-paper-links">
-                        {publication.links.map((link) => (
+
+                    <p className="ed-pub-summary">{pub.summary}</p>
+
+                    {pub.highlights.length > 0 && (
+                      <ul className="ed-pub-highlights" aria-label={isEnglish ? "Key results" : "核心指标"}>
+                        {pub.highlights.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {pub.links.length > 0 && (
+                      <div className="ed-pub-links">
+                        {pub.links.map((link) => (
                           <a key={link.label} href={link.href} {...externalProps}>
                             {link.label} <Arrow />
                           </a>
@@ -382,21 +354,24 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
             </div>
           </section>
 
-          <section className="hybrid-panel" id="hybrid-experience">
-            <PanelHeading index="03" title={isEnglish ? "Experience" : "工作与实习经历"} english="EXPERIENCE" />
-            <div className="hybrid-experience-list">
+          <section className="ed-panel" id="experience">
+            <SectionHeading
+              title={isEnglish ? "Experience" : "工作与实习经历"}
+              subtitle={isEnglish ? "RESEARCH & ENGINEERING" : "EXPERIENCE"}
+            />
+
+            <div className="ed-exp-list">
               {pageExperience.map((item, index) => (
-                <article key={item.organization}>
-                  <header className="hybrid-experience-heading">
-                    <span>EXP / 0{index + 1}</span>
-                    <div className="hybrid-experience-identity">
+                <article className="ed-exp-item" key={item.organization}>
+                  <header className="ed-exp-header">
+                    <div className="ed-exp-identity">
                       {item.logo && (
-                        <span className="hybrid-experience-logo">
+                        <span className="ed-exp-logo">
                           <img
                             src={item.logo}
                             alt={item.logoAlt}
-                            width={217}
-                            height={128}
+                            width={140}
+                            height={82}
                             loading="lazy"
                             decoding="async"
                           />
@@ -409,128 +384,123 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
                     </div>
                     <time>{item.period}</time>
                   </header>
+
                   {index === 0 ? (
-                    <div className="hybrid-experience-lead">
-                      <div className="hybrid-experience-lead-copy">
-                        <small>01</small>
-                        <div>
-                          <span>PRIMARY WORK</span>
+                    <>
+                      <div className="ed-exp-lead">
+                        <div className="ed-exp-lead-copy">
                           <h4>{item.detailedPoints[0].title}</h4>
                           <p>{item.detailedPoints[0].body}</p>
                         </div>
+                        <ExperienceVideo media={item.media} locale={locale} />
                       </div>
-                      <ExperienceVideoLocalized media={item.media} locale={locale} />
-                    </div>
+
+                      <div className="ed-exp-grid">
+                        {item.detailedPoints.slice(1).map((point) => (
+                          <div className="ed-exp-subitem" key={point.title}>
+                            <h4>{point.title}</h4>
+                            <p>{point.body}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </>
                   ) : (
-                    <div className="hybrid-experience-showcase">
-                      <ExperienceVideoLocalized media={item.media} locale={locale} />
+                    <div className="ed-exp-showcase">
+                      <ExperienceVideo media={item.media} locale={locale} />
                       {item.project && (
-                        <div className="hybrid-experience-story">
-                          <span>{isEnglish ? "PROJECT WORK" : "PROJECT / 项目工作"}</span>
+                        <div className="ed-exp-story">
                           <h4>{item.project.title}</h4>
                           <p>{item.project.body}</p>
-                          <p className="hybrid-experience-outcome">{item.project.outcome}</p>
+                          <p className="ed-exp-outcome">{item.project.outcome}</p>
                         </div>
                       )}
                     </div>
-                  )}
-
-                  {item.detailedPoints.length > (index === 0 ? 1 : 0) && (
-                    <ol className="hybrid-experience-grid">
-                      {item.detailedPoints.slice(index === 0 ? 1 : 0).map((point, pointIndex) => (
-                        <li key={point.title}>
-                          <small>0{pointIndex + (index === 0 ? 2 : 1)}</small>
-                          <div>
-                            <b>{point.title}</b>
-                            <p>{point.body}</p>
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
                   )}
                 </article>
               ))}
             </div>
           </section>
 
-          <section className="hybrid-panel" id="hybrid-awards">
-            <PanelHeading index="04" title={isEnglish ? "Competitions & Awards" : "竞赛与荣誉"} english="COMPETITIONS & AWARDS" />
-            <div className="hybrid-awards-section">
-              <div className="hybrid-award-list">
-                {pageAwards.map((award, index) => (
-                  <article
-                    className={index === 0 ? "hybrid-award-item featured" : "hybrid-award-item"}
-                    key={award.title}
-                  >
-                    <header className="hybrid-award-heading">
-                      <div>
+          <section className="ed-panel" id="awards">
+            <SectionHeading
+              title={isEnglish ? "Honors & Competitions" : "竞赛与荣誉"}
+              subtitle={isEnglish ? "AWARDS" : "HONORS & COMPETITIONS"}
+            />
+
+            <div className="ed-award-list">
+              {pageAwards.map((award) => (
+                <article className="ed-award-item" key={award.title}>
+                  <header className="ed-award-head">
+                    <div>
+                      <div className="ed-award-title-row">
                         <h3>{award.title}</h3>
-                        <p>{award.event}</p>
+                        {award.badge && <span className="ed-award-badge">{award.badge}</span>}
                       </div>
-                      <time>{award.year}</time>
-                    </header>
-
-                    <dl className="hybrid-award-result-grid" aria-label={`${award.title} ${isEnglish ? "results" : "成绩"}`}>
-                      {award.stats.map((stat) => (
-                        <div key={stat.label}>
-                          <dt>{stat.label}</dt>
-                          <dd>{stat.value}</dd>
-                        </div>
-                      ))}
-                    </dl>
-
-                    <div className="hybrid-award-narrative">
-                      <div>
-                        <span>{isEnglish ? "COMPETITION OVERVIEW" : "赛事介绍"}</span>
-                        <p>{award.competition}</p>
-                      </div>
-                      <div className="hybrid-award-participation">
-                        <span>{isEnglish ? "TEAM RESULT" : "参赛表现"}</span>
-                        <p>{award.achievement}</p>
-                      </div>
+                      <p className="ed-award-event">{award.event}</p>
                     </div>
+                    <time>{award.year}</time>
+                  </header>
 
-                    <footer className="hybrid-award-footer">
+                  <dl className="ed-award-stats" aria-label={`${award.title} ${isEnglish ? "highlights" : "成绩亮点"}`}>
+                    {award.stats.map((stat) => (
+                      <div key={stat.label}>
+                        <dt>{stat.label}</dt>
+                        <dd>{stat.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  <p className="ed-award-summary">{award.summary}</p>
+
+                  {award.href && award.linkLabel && (
+                    <div className="ed-award-footer">
                       <a href={award.href} {...externalProps}>
                         {award.linkLabel} <Arrow />
                       </a>
-                    </footer>
-                  </article>
-                ))}
-              </div>
+                    </div>
+                  )}
+                </article>
+              ))}
             </div>
           </section>
 
-          <section className="hybrid-contact" id="hybrid-contact">
-            <div className="hybrid-contact-copy">
-              <span className="hybrid-contact-kicker">{isEnglish ? "CONTACT" : "CONTACT / 联系"}</span>
+          <section className="ed-contact-card" id="contact">
+            <div className="ed-contact-copy">
+              <span>{isEnglish ? "CONTACT" : "联系交流"}</span>
               <h2>{isEnglish ? "Research Discussions & Collaboration" : "研究交流与合作"}</h2>
-              <p>{isEnglish ? "VLA & World-Action Models · Training Infrastructure · Robot Learning" : "VLA / WAM 基础模型 · 大模型 Infra · Robot Learning"}</p>
+              <p>
+                {isEnglish
+                  ? "Open to discussions on VLA / World–Action Models, large-scale embodied pre-training and data, and real-robot deployment."
+                  : "欢迎就 VLA / WAM 具身基础模型、大规模具身预训练与数据、真机部署等方向交流合作。"}
+              </p>
             </div>
 
-            <div className="hybrid-contact-actions">
-              <a className="hybrid-contact-email" href={`mailto:${pageProfile.email}`}>
-                <small>EMAIL</small>
-                <b>{pageProfile.email}</b>
-                <Arrow />
-              </a>
-              <nav aria-label={isEnglish ? "Other profile links" : "其他个人链接"}>
-                <a href={pageProfile.github} {...externalProps}>GitHub <Arrow /></a>
-                <a href={pageProfile.huggingFace} {...externalProps}>Hugging Face <Arrow /></a>
+            <div className="ed-contact-actions">
+              <div className="ed-contact-email-box">
+                <a href={`mailto:${pageProfile.email}`}>
+                  <small>EMAIL</small>
+                  <b>{pageProfile.email}</b>
+                </a>
+                <CopyEmailButton email={pageProfile.email} locale={locale} />
+              </div>
+              <nav aria-label={isEnglish ? "External profiles" : "其他个人链接"}>
+                <a href={pageProfile.github} {...externalProps}>
+                  GitHub <Arrow />
+                </a>
+                <a href={pageProfile.huggingFace} {...externalProps}>
+                  Hugging Face <Arrow />
+                </a>
               </nav>
             </div>
-
-            <i className="hybrid-contact-rings" aria-hidden="true">
-              <i />
-            </i>
           </section>
 
-          <footer className="hybrid-footer">
-            <span>© 2026 Jiahao Jiang</span>
-            <a href="#hybrid-about">{isEnglish ? "Back to top ↑" : "返回顶部 ↑"}</a>
+          <footer className="ed-footer">
+            <span>
+              © 2026 Jiahao Jiang · {isEnglish ? "Updated Dec 2026" : "更新于 2026 年 12 月"}
+            </span>
+            <a href="#about">{isEnglish ? "Back to top ↑" : "返回顶部 ↑"}</a>
           </footer>
         </div>
-
       </div>
     </main>
   );

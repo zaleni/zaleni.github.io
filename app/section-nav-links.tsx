@@ -4,21 +4,21 @@ import { useEffect, useRef, useState } from "react";
 import { localePath, type Locale } from "./i18n";
 
 const navItems = [
-  { id: "hybrid-about", index: "01", zh: "关于我", en: "About" },
-  { id: "hybrid-publications", index: "02", zh: "论文", en: "Publications" },
-  { id: "hybrid-experience", index: "03", zh: "经历", en: "Experience" },
-  { id: "hybrid-awards", index: "04", zh: "竞赛荣誉", en: "Awards" },
+  { id: "about", zh: "关于我", en: "About" },
+  { id: "publications", zh: "论文与研究", en: "Publications" },
+  { id: "experience", zh: "工作与实习", en: "Experience" },
+  { id: "awards", zh: "竞赛与荣誉", en: "Honors" },
 ] as const;
 
 type SectionId = (typeof navItems)[number]["id"];
 
 export default function SectionNavLinks({ locale }: { locale: Locale }) {
-  const [activeId, setActiveId] = useState<SectionId>("hybrid-about");
+  const [activeId, setActiveId] = useState<SectionId>("about");
   const linksRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const links = linksRef.current;
-    const nav = links?.closest(".hybrid-nav") as HTMLElement | null;
+    const nav = links?.closest(".ed-nav") as HTMLElement | null;
     if (!links || !nav) return;
 
     const sections = navItems.map((item) => ({
@@ -29,7 +29,7 @@ export default function SectionNavLinks({ locale }: { locale: Locale }) {
 
     const updateActiveSection = () => {
       frameId = null;
-      const activationLine = nav.getBoundingClientRect().bottom + 8;
+      const activationLine = nav.getBoundingClientRect().bottom + 24;
       let nextId: SectionId = navItems[0].id;
 
       for (const section of sections) {
@@ -41,7 +41,7 @@ export default function SectionNavLinks({ locale }: { locale: Locale }) {
         }
       }
 
-      setActiveId((currentId) => currentId === nextId ? currentId : nextId);
+      setActiveId((currentId) => (currentId === nextId ? currentId : nextId));
     };
 
     const scheduleUpdate = () => {
@@ -86,17 +86,30 @@ export default function SectionNavLinks({ locale }: { locale: Locale }) {
     }
   }, [activeId]);
 
-  const languageHref = (targetLocale: Locale) => {
-    const sectionHash = `#${activeId}`;
-    return `${localePath(targetLocale)}${sectionHash}`;
-  };
+  const languageHref = (targetLocale: Locale) => `${localePath(targetLocale)}#${activeId}`;
 
   return (
-    <>
+    <div className="ed-nav-controls">
+      <div className="ed-nav-links" ref={linksRef}>
+        {navItems.map((item) => {
+          const isActive = activeId === item.id;
+          return (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              aria-current={isActive ? "location" : undefined}
+              onClick={() => setActiveId(item.id)}
+            >
+              {item[locale]}
+            </a>
+          );
+        })}
+      </div>
+
       <div
-        className="hybrid-language-switch"
+        className="ed-lang-switch"
         role="group"
-        aria-label={locale === "zh" ? "语言选择" : "Language selection"}
+        aria-label={locale === "zh" ? "语言切换" : "Language selection"}
       >
         {(["zh", "en"] as const).map((targetLocale) => (
           <a
@@ -107,28 +120,10 @@ export default function SectionNavLinks({ locale }: { locale: Locale }) {
             aria-label={targetLocale === "zh" ? "切换至中文" : "Switch to English"}
             aria-current={locale === targetLocale ? "page" : undefined}
           >
-            {targetLocale === "zh" ? "CN" : "EN"}
+            {targetLocale === "zh" ? "中" : "EN"}
           </a>
         ))}
       </div>
-
-      <div className="hybrid-nav-links" ref={linksRef}>
-        {navItems.map((item) => {
-          const isActive = activeId === item.id;
-
-          return (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              aria-current={isActive ? "location" : undefined}
-              onClick={() => setActiveId(item.id)}
-            >
-              <small aria-hidden="true">{item.index}</small>
-              <span>{item[locale]}</span>
-            </a>
-          );
-        })}
-      </div>
-    </>
+    </div>
   );
 }

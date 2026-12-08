@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   ...sharedMetadata,
   title: "Jiahao Jiang | Embodied AI Research",
   description:
-    "Academic homepage of Jiahao Jiang, a master's student at Tongji University and a research intern at Shanghai AI Laboratory, working on VLA models, World-Action Models, robot learning, and foundation-model training infrastructure.",
+    "Academic homepage of Jiahao Jiang, an M.Eng. student at Tongji University and research intern in the Physical Intelligence Team at Shanghai AI Laboratory, working on VLA and World-Action foundation models (WSA₁, SageVLA-A2, InternVLA-A1.5) and large-scale embodied pre-training.",
   alternates: {
     canonical: "/en/",
     languages: {
@@ -20,22 +20,24 @@ export const metadata: Metadata = {
     url: "/en/",
     title: "Jiahao Jiang | Embodied AI Research",
     description:
-      "Tongji University master's student · Research Intern at Shanghai AI Laboratory · VLA and World-Action Models · Robot learning · Foundation-model training infrastructure",
+      "Tongji University M.Eng. · Physical Intelligence Team, Shanghai AI Laboratory · VLA & World-Action Models · Large-Scale Embodied Pre-training",
     siteName: "Jiahao Jiang — Academic Homepage",
     locale: "en_US",
     alternateLocale: ["zh_CN"],
-    images: [{
-      url: "/og-art.png",
-      width: 1200,
-      height: 630,
-      alt: "Jiahao Jiang — embodied AI research and publications",
-    }],
+    images: [
+      {
+        url: "/og-art.png",
+        width: 1200,
+        height: 630,
+        alt: "Jiahao Jiang — Embodied AI research and publications",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Jiahao Jiang | Embodied AI Research",
     description:
-      "VLA and World-Action Models · Robot learning · Foundation-model training infrastructure",
+      "VLA & World-Action Models · Unified Autoregressive Reasoning · Large-Scale Embodied Pre-training",
     images: ["/og-art.png"],
   },
 };
