@@ -46,6 +46,7 @@ export type ExperienceMedia = {
 export type ExperienceDetailPoint = {
   title: string;
   body: string;
+  secondaryBody?: string;
 };
 
 export type ExperienceProject = {
@@ -388,17 +389,19 @@ export const experience: ExperienceItem[] = [
     logo: "/logos/shanghai-ai-lab.webp",
     logoAlt: "上海人工智能实验室 Logo",
     media: {
-      video: "/videos/a1_5.mp4",
-      poster: "/videos/a1_5-poster.jpg",
-      captions: "/videos/a1_5-overview.zh-CN.vtt",
-      caption: "InternVLA-A1.5 · Model Overview",
-      duration: "01:42",
+      video: "/videos/sagevla-a2.mp4",
+      poster: "/videos/sagevla-a2-poster.jpg",
+      captions: "/videos/sagevla-a2-overview.zh-CN.vtt",
+      caption: "SageVLA-A2 · Model Overview",
+      duration: "01:47",
     },
     project: null,
     detailedPoints: [
       {
         title: "SageVLA-A2 统一自回归具身基座研发",
-        body: "作为核心成员负责新一代开源具身基座 SageVLA-A2（InternVLA-A2）的架构与训练策略设计，基于 Qwen3.5 与轻量 MoT 动作专家统一建模长历史视觉、三段式推理（Memory–Scene–Subtask）及 IDM/FDM 双向动力学，实现单一权重真机新任务零样本 80.7%（超 π0.5 +39.8pp）、在线纠错 93.3%、微调均分 83.3% 与 RoboDojo 记忆榜第 1（58.7%）。",
+        body: "针对传统 VLA 短视窗反应式模仿缺乏长程记忆、依赖逐任务微调的瓶颈，作为核心成员负责新一代开源具身基座 SageVLA-A2（InternVLA-A2）的架构与训练策略设计。基于 Qwen3.5-4B 与 825M 轻量 Flow Matching 动作专家（MoT），在共享词表内统一建模 ≤32 帧视觉历史、三段式结构化推理（Memory–Scene–Subtask）及 IDM/FDM 双向未来图-动作动态，并支持按需快慢思考切换。",
+        secondaryBody:
+          "参与多仿真基准与双臂真机（ARX AC One / Lift2、灵巧手）闭环评测部署：单一预训练权重在真机全新任务零样本均分达 80.7%（超同数据 π0.5 +39.8pp），在线失败纠错达 93.3%，复杂任务微调均分 83.3%，RoboDojo 记忆任务达 58.7%（全榜第 1，超 π0.5 +54.0pp），X2Real Mobile 达 76.7%。",
       },
       {
         title: "万小时级具身预训练与数据体系",
@@ -442,13 +445,15 @@ export const englishExperience: ExperienceItem[] = [
     logoAlt: "Shanghai AI Laboratory logo",
     media: {
       ...experience[0].media,
-      captions: "/videos/a1_5-overview.en.vtt",
-      caption: "InternVLA-A1.5 · Model Overview",
+      captions: "/videos/sagevla-a2-overview.en.vtt",
+      caption: "SageVLA-A2 · Model Overview",
     },
     detailedPoints: [
       {
         title: "Core R&D for SageVLA-A2 (InternVLA-A2)",
-        body: "Core contributor responsible for architecture and training design of the open-source unified autoregressive model SageVLA-A2 (Qwen3.5 + lightweight MoT action decoder uniting long visual history, Memory–Scene–Subtask reasoning, and IDM/FDM dynamics), reaching 80.7% real-robot zero-shot success (+39.8pp vs. π0.5), 93.3% online self-correction, 83.3% SFT mean, and #1 on RoboDojo Memory (58.7%).",
+        body: "To move beyond short-horizon reactive imitation and per-task fine-tuning, served as a core contributor responsible for the architecture and training design of the open-source foundation model SageVLA-A2 (InternVLA-A2). Built on Qwen3.5-4B paired with an 825M lightweight flow-matching action expert (MoT), it unifies up to 32 frames of visual history, structured Memory–Scene–Subtask reasoning, and bidirectional IDM/FDM visual-action dynamics with on-demand fast/slow switching.",
+        secondaryBody:
+          "Contributed to simulation and real-robot evaluation/deployment on ARX dual-arm platforms (AC One, Lift2) and dexterous hands: a single pretrained checkpoint reaches 80.7% zero-shot success on unseen real-robot tasks (+39.8pp vs. π0.5 trained on the same data), 93.3% online self-correction, 83.3% fine-tuned mean, 58.7% (#1) on RoboDojo Memory (+54.0pp vs. π0.5), and 76.7% on X2Real Mobile.",
       },
       {
         title: "18,000-Hour Embodied Pre-training & Data Pipeline",

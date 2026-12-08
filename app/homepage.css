@@ -929,6 +929,10 @@ a:focus-visible .ed-arrow {
   line-height: 1.78;
 }
 
+.ed-exp-lead-copy p + p {
+  margin-top: 10px;
+}
+
 .ed-exp-grid {
   margin-top: 22px;
   padding-top: 20px;

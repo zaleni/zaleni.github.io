@@ -56,7 +56,7 @@ test("exports the refined Chinese academic homepage at the site root", async () 
   assert.match(html, /软件著作权 2 项/);
   assert.match(html, /2026\.07 — 至今/);
   assert.match(html, /2025\.03 — 2025\.12/);
-  assert.match(html, /src="\/videos\/a1_5\.mp4"/);
+  assert.match(html, /src="\/videos\/sagevla-a2\.mp4"/);
   assert.match(html, /src="\/videos\/boundless-large-model\.mp4"/);
   assert.match(html, /<video[^>]*preload="none"/);
   assert.doesNotMatch(html, /<video[^>]*preload="metadata"/);
@@ -99,7 +99,7 @@ test("exports a fully localized English homepage", async () => {
   assert.match(html, /Jul 2026 — Present/);
   assert.match(html, /Honors &amp; Competitions|Honors & Competitions/);
   assert.match(html, /Research Discussions &amp; Collaboration|Research Discussions & Collaboration/);
-  assert.match(html, /src="\/videos\/a1_5-overview\.en\.vtt"/);
+  assert.match(html, /src="\/videos\/sagevla-a2-overview\.en\.vtt"/);
   assert.match(html, /srcLang="en"|srclang="en"/i);
   assert.match(html, /href="\/#about"/);
   assert.match(html, /aria-current="page"[^>]*>EN<\/a>/);
@@ -109,16 +109,16 @@ test("exports a fully localized English homepage", async () => {
 });
 
 test("ships optimized public media and restrained editorial styles", async () => {
-  const [css, copySource, figureSource, navSource, a15Video, boundlessVideo, sageFig, a15Poster, boundlessPoster] =
+  const [css, copySource, figureSource, navSource, sageVideo, boundlessVideo, sageFig, sagePoster, boundlessPoster] =
     await Promise.all([
       readFile(new URL("app/homepage.css", root), "utf8"),
       readFile(new URL("app/copy-email-button.tsx", root), "utf8"),
       readFile(new URL("app/paper-figure.tsx", root), "utf8"),
       readFile(new URL("app/section-nav-links.tsx", root), "utf8"),
-      stat(new URL("videos/a1_5.mp4", output)),
+      stat(new URL("videos/sagevla-a2.mp4", output)),
       stat(new URL("videos/boundless-large-model.mp4", output)),
       stat(new URL("papers/sagevla-a2.png", output)),
-      stat(new URL("videos/a1_5-poster.jpg", output)),
+      stat(new URL("videos/sagevla-a2-poster.jpg", output)),
       stat(new URL("videos/boundless-large-model-poster.jpg", output)),
     ]);
 
@@ -135,19 +135,19 @@ test("ships optimized public media and restrained editorial styles", async () =>
     access(new URL("logos/shanghai-ai-lab.webp", output)),
     access(new URL("logos/tongji.png", output)),
     access(new URL("logos/nuaa.jpg", output)),
-    access(new URL("videos/a1_5-poster.jpg", output)),
+    access(new URL("videos/sagevla-a2-poster.jpg", output)),
     access(new URL("videos/boundless-large-model-poster.jpg", output)),
-    access(new URL("videos/a1_5-overview.zh-CN.vtt", output)),
+    access(new URL("videos/sagevla-a2-overview.zh-CN.vtt", output)),
     access(new URL("videos/boundless-large-model-overview.zh-CN.vtt", output)),
-    access(new URL("videos/a1_5-overview.en.vtt", output)),
+    access(new URL("videos/sagevla-a2-overview.en.vtt", output)),
     access(new URL("videos/boundless-large-model-overview.en.vtt", output)),
     access(new URL(".nojekyll", output)),
   ]);
 
-  assert.ok(a15Video.size > 20_000_000);
+  assert.ok(sageVideo.size > 10_000_000);
   assert.ok(boundlessVideo.size > 12_000_000);
   assert.ok(sageFig.size > 50_000);
-  assert.ok(a15Poster.size < 120_000);
+  assert.ok(sagePoster.size < 120_000);
   assert.ok(boundlessPoster.size < 80_000);
 
   assert.doesNotMatch(css, /backdrop-filter/);

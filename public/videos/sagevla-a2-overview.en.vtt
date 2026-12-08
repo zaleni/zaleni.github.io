@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00.000 --> 00:35.000
+SageVLA-A2 introduces unified any-to-any autoregressive reasoning, enabling a single pretrained checkpoint to perform unseen real-robot tasks zero-shot.
+
+00:35.000 --> 01:12.000
+Combining up to 32 frames of visual history, structured text reasoning, and bidirectional dynamics, the model performs online self-correction and human video following.
+
+01:12.000 --> 01:46.500
+The overview showcases zero-shot ARX dual-arm manipulation, complex fine-tuned transfer including dexterous hands, and real-world and simulation benchmark results.

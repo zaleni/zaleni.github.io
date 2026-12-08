@@ -397,6 +397,9 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
                         <div className="ed-exp-lead-copy">
                           <h4>{item.detailedPoints[0].title}</h4>
                           <p>{item.detailedPoints[0].body}</p>
+                          {item.detailedPoints[0].secondaryBody && (
+                            <p>{item.detailedPoints[0].secondaryBody}</p>
+                          )}
                         </div>
                         <ExperienceVideo media={item.media} locale={locale} />
                       </div>
