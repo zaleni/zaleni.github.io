@@ -148,11 +148,13 @@ a:focus-visible .ed-arrow {
 }
 
 .ed-focus {
-  margin: 4px 0 0;
+  margin: 6px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   color: var(--ed-muted);
   font-size: 12.5px;
-  line-height: 1.55;
-  text-wrap: balance;
+  line-height: 1.5;
 }
 
 .ed-meta-list {
@@ -165,13 +167,13 @@ a:focus-visible .ed-arrow {
 
 .ed-meta-list > div {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: 44px minmax(0, 1fr);
   gap: 8px;
   align-items: baseline;
 }
 
 .ed-site[data-locale="en"] .ed-meta-list > div {
-  grid-template-columns: 74px minmax(0, 1fr);
+  grid-template-columns: 68px minmax(0, 1fr);
 }
 
 .ed-meta-list dt {

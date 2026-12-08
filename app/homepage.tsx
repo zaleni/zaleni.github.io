@@ -142,7 +142,11 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
                   <p>{isEnglish ? profile.name : pageProfile.englishName}</p>
                 </div>
                 <p className="ed-role">{pageProfile.role}</p>
-                <p className="ed-focus">{pageProfile.focus}</p>
+                <div className="ed-focus">
+                  {pageProfile.focusLines.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -151,16 +155,18 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
                 <dt>{isEnglish ? "Current" : "当前"}</dt>
                 <dd>
                   <strong>{pageProfile.current}</strong>
-                  <span>{pageProfile.currentRole}</span>
+                  {pageProfile.currentRoleLines.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
                 </dd>
               </div>
               <div>
                 <dt>{isEnglish ? "Affiliation" : "院校"}</dt>
                 <dd>
                   <strong>{pageProfile.university}</strong>
-                  <span>
-                    {pageProfile.degree} · {pageProfile.graduation}
-                  </span>
+                  {pageProfile.degreeLines.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
                 </dd>
               </div>
               <div>

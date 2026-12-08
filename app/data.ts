@@ -2,12 +2,11 @@ export type ProfileData = {
   name: string;
   englishName: string;
   role: string;
-  focus: string;
+  focusLines: string[];
   university: string;
-  degree: string;
-  graduation: string;
+  degreeLines: string[];
   current: string;
-  currentRole: string;
+  currentRoleLines: string[];
   location: string;
   email: string;
   github: string;
@@ -96,12 +95,11 @@ export const profile: ProfileData = {
   name: "江佳浩",
   englishName: "Jiahao Jiang",
   role: "具身智能算法研究",
-  focus: "VLA / WAM 基础模型 · 大规模具身预训练与数据",
+  focusLines: ["VLA / WAM 基础模型", "大规模具身预训练与数据"],
   university: "同济大学",
-  degree: "电子信息硕士",
-  graduation: "预计 2027.03 毕业",
+  degreeLines: ["电子信息硕士 · 预计 2027.03 毕业"],
   current: "上海人工智能实验室",
-  currentRole: "物理智能中心 · Physical Intelligence Team",
+  currentRoleLines: ["物理智能中心", "Physical Intelligence Team"],
   location: "上海",
   email: "zaleni233@outlook.com",
   github: "https://github.com/zaleni",
@@ -112,12 +110,11 @@ export const englishProfile: ProfileData = {
   ...profile,
   name: profile.englishName,
   role: "Embodied AI Research",
-  focus: "VLA & World-Action Models · Large-Scale Embodied Pre-training",
+  focusLines: ["VLA & World-Action Models", "Large-Scale Embodied Pre-training"],
   university: "Tongji University",
-  degree: "M.Eng. in Electronic Information",
-  graduation: "Expected Mar 2027",
+  degreeLines: ["M.Eng. in Electronic Information", "Expected Mar 2027"],
   current: "Shanghai AI Laboratory",
-  currentRole: "Research Intern · Physical Intelligence Team",
+  currentRoleLines: ["Research Intern", "Physical Intelligence Team"],
   location: "Shanghai, China",
 };
 
