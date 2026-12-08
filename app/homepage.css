@@ -75,13 +75,6 @@ a:focus-visible .ed-arrow {
   align-self: start;
 }
 
-@media (min-width: 961px) and (min-height: 820px) {
-  .ed-sidebar {
-    position: sticky;
-    top: 24px;
-  }
-}
-
 .ed-card,
 .ed-panel,
 .ed-nav {
@@ -93,7 +86,7 @@ a:focus-visible .ed-arrow {
 
 /* Profile card */
 .ed-profile-card {
-  padding: 24px 20px 20px;
+  padding: 20px 20px 18px;
 }
 
 .ed-profile-header {
@@ -104,7 +97,7 @@ a:focus-visible .ed-arrow {
 }
 
 .ed-avatar {
-  width: 118px;
+  width: 108px;
   overflow: hidden;
   border: 1px solid var(--ed-line);
   border-radius: 6px;
@@ -159,6 +152,7 @@ a:focus-visible .ed-arrow {
   color: var(--ed-muted);
   font-size: 12.5px;
   line-height: 1.55;
+  text-wrap: balance;
 }
 
 .ed-meta-list {
@@ -400,14 +394,15 @@ a:focus-visible .ed-arrow {
 .ed-nav {
   position: sticky;
   z-index: 40;
-  top: 16px;
+  top: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 10px 16px;
-  background: rgba(252, 251, 248, 0.94);
+  background: var(--ed-surface);
   border-color: var(--ed-line);
+  box-shadow: 0 -14px 0 2px var(--ed-bg), 0 4px 14px rgba(28, 29, 26, 0.05);
 }
 
 .ed-nav-brand {
