@@ -74,7 +74,7 @@ test("exports the refined Chinese academic homepage at the site root", async () 
   assert.match(html, /https:\/\/github\.com\/zaleni/);
   assert.match(html, /https:\/\/huggingface\.co\/zaleni/);
 
-  assert.doesNotMatch(html, /182-6009-6233|zalen1|推免|2001 \/ 09 \/ 10|A1 Group/);
+  assert.doesNotMatch(html, /182-6009-6233|zalen1|推免|2001 \/ 09 \/ 10|A1 Group|记忆榜第 1|全榜第 1/);
   assert.doesNotMatch(html, /data-holographic-ticket|DRAG ↔|RESEARCH CONSTELLATION|hybrid-contact-rings|ed-pillars/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|Building your site/);
 });
@@ -104,7 +104,7 @@ test("exports a fully localized English homepage", async () => {
   assert.match(html, /href="\/#about"/);
   assert.match(html, /aria-current="page"[^>]*>EN<\/a>/);
   assert.match(html, /Physical Intelligence Team/);
-  assert.doesNotMatch(html, /A1 Group|ed-pillars/);
+  assert.doesNotMatch(html, /A1 Group|ed-pillars|Memory #1/);
   assert.doesNotMatch(html, /上海码极客|工作与实习经历|竞赛与荣誉|研究交流与合作|中文内容概览|Sep 10, 2001/);
 });
 

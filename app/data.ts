@@ -162,14 +162,14 @@ export const publications: PublicationItem[] = [
     authorNote: "† Project Lead · * Core Contributor",
     venue: "arXiv:2612.06090 · 2026",
     secondaryMeta: "已开源",
-    roleTag: "第二作者 · 核心成员",
+    roleTag: "第二作者 · 核心成员第一",
     summary:
       "现有 VLA 与 WAM 尽管架构不断演进，但大多仍将机器人学习简化为短视窗动作模仿，仅依赖稀疏的单模态动作监督与逐任务微调，丢弃了长程任务进度、物理动态与动作后果；同时既往多模态方法常将视觉预测与控制拆分于外部模型或独立专家中，难以在同一目标下共享表征。SageVLA-A2 围绕“训练数据的组织方式决定模型所学”的理念，基于 Qwen3.5-4B 与 825M 轻量 Flow Matching 动作专家提出统一自回归（Any-to-Any）具身推理框架，在共享词表内联合建模长视觉历史（≤32 帧）、结构化文本推理（Memory / Scene / Subtask）、未来图像与离散动作，并混训正逆向动力学（FDM / IDM）。经约 18,000 小时操控数据与 3M 多模态 QA 预训练后，单一权重即可在真机零样本执行全新任务、借助视觉历史在线纠错，并高效迁移至复杂微调任务与未见灵巧手。",
     highlights: [
-      "真机新任务零样本 80.7%（超 π0.5 +39.8pp）",
-      "在线失败纠错 93.3%",
-      "真机微调均分 83.3%",
-      "RoboDojo 记忆榜第 1（58.7%）",
+      "真机零样本 80.7%（超同数据 π0.5 +39.8pp）",
+      "复杂/跨本体微调 83.3%（超 π0.5 +47.8pp）",
+      "仿真 X2Real 65.9%（超 Wall-OSS-1.0 +10.6pp）",
+      "RoboDojo Memory 58.7%（超 14B VPP2 +3.1pp）",
     ],
     image: "/papers/sagevla-a2.png",
     imageAlt: "SageVLA-A2 统一自回归具身基座概览图",
@@ -297,14 +297,14 @@ export const englishPublications: PublicationItem[] = [
   {
     ...publications[1],
     secondaryMeta: "Open-Source",
-    roleTag: "2nd Author · Core Contributor",
+    roleTag: "2nd Author · 1st Core Contributor",
     summary:
       "Although VLAs and WAMs have evolved rapidly in architecture, most still cast robot learning as short-horizon imitation with sparse single-modality motor supervision and task-specific SFT—discarding long-horizon task progress, physical dynamics, and action consequences—while prior multimodal designs separate visual prediction and control across external models or disjoint experts. Centered on how embodied training data are organized, SageVLA-A2 formulates robot learning as unified any-to-any autoregressive reasoning within one Qwen3.5-4B token space paired with an 825M flow-matching action expert, jointly modeling up to 32 frames of visual history, structured text reasoning (Memory, Scene, Subtask), future images, and discrete actions under bidirectional FDM/IDM dynamics. Pre-trained on ~18,000 hours of robot demonstrations and 3M multimodal QA pairs, a single checkpoint executes novel real-robot tasks zero-shot, recovers from failures via visual history, and transfers cleanly to specialized tasks and unseen dexterous hands.",
     highlights: [
-      "Real-Robot Zero-Shot: 80.7% (+39.8pp vs. π0.5)",
-      "Online Self-Correction: 93.3%",
-      "Real-Robot SFT Avg: 83.3%",
-      "RoboDojo Memory #1 (58.7%)",
+      "Real Zero-Shot: 80.7% (+39.8pp vs. π0.5)",
+      "Complex / Cross-Embodiment SFT: 83.3% (+47.8pp vs. π0.5)",
+      "X2Real Sim: 65.9% (+10.6pp vs. Wall-OSS-1.0)",
+      "RoboDojo Memory: 58.7% (+3.1pp vs. 14B VPP2)",
     ],
     imageAlt: "Overview of the SageVLA-A2 unified autoregressive embodied model",
     links: [
@@ -398,18 +398,18 @@ export const experience: ExperienceItem[] = [
     project: null,
     detailedPoints: [
       {
-        title: "SageVLA-A2 统一自回归具身基座研发",
-        body: "面向现有 VLA / WAM 依赖短视窗单模态动作监督、逐任务微调与多模态割裂的问题，作为核心成员负责 SageVLA-A2 架构与训练设计。基于 Qwen3.5-4B 与 825M 动作专家，统一建模 ≤32 帧视觉历史、三段式推理（Memory / Scene / Subtask）、未来图与离散动作，并混训 FDM / IDM 双向动力学。",
+        title: "SageVLA-A2 统一自回归具身基座研发（核心成员第一）",
+        body: "作为核心成员（Core Contributor 第一 / 第二作者），核心负责开源具身基座 SageVLA-A2 的架构与训练策略设计。基于 Qwen3.5 与轻量 MoT 动作专家，在共享词表内统一建模长历史视觉、三段式推理（Memory–Scene–Subtask）及 IDM/FDM 双向未来图-动作动态，推进多轮大规模长序列联训与迭代优化。",
         secondaryBody:
-          "参与仿真与真机（ARX 双臂、未见 Wuji 灵巧手）闭环评测部署：单权重真机全新任务零样本达 80.7%（超 π0.5 +39.8pp）、在线纠错 93.3%、微调均分 83.3%，RoboDojo 记忆榜第 1（58.7%）、X2Real Mobile 76.7%。",
+          "参与仿真与真机评测部署：单权重真机零样本达 80.7%（超同数据 π0.5 +39.8pp）、复杂/跨本体微调 83.3%（超 π0.5 +47.8pp）；仿真 X2Real 65.9%（超 Wall-OSS-1.0 +10.6pp）、RoboDojo Memory 维度 58.7%（超 14B VPP2 +3.1pp）。",
       },
       {
         title: "万小时级具身预训练与数据体系",
-        body: "主导 18,000+ 小时多源跨本体轨迹与 3M 多模态 QA 预训练数据体系研发，构建夹爪边界切分、VLM 结构化推理标注与规则自动质检管线，并基于生成模型将机器人轨迹合成为第一视角人类示范视频；结合单阶段多目标损失平衡与 Muon / AdamW、FSDP2 完成大规模长序列稳定联训。",
+        body: "主导 18,000+ 小时多源跨本体轨迹与 3M 多模态 QA 预训练数据体系研发，构建夹爪边界切分、VLM 结构化推理标注与规则自动质检管线，并基于生成模型将机器人轨迹合成为第一视角人类示范视频；结合单阶段多目标损失平衡与 Muon / AdamW、FSDP2 完成大规模长序列稳定联训与多轮迭代优化。",
       },
       {
         title: "InternVLA-A1.5 后训练与真机验证",
-        body: "围绕原生 VLM 联合 VQA 与 Foresight Tokens 隐式蒸馏视频世界动力学的 MoT 基座架构，负责下游任务后训练适配、多仿真基准评测与关键消融分析；承担双臂真机（ARX AC One / Lift2）部署调优与 13 步长程化学实验 Demo 构建，模型真机组合泛化均分达 76.3%（超 π0.5 +18.4pp）。",
+        body: "围绕原生 VLM 联合 VQA 与 Foresight Tokens 隐式蒸馏视频世界动力学的 MoT 基座架构，负责下游任务后训练适配、多仿真基准评测、消融分析与模型迭代优化；负责双臂真机（ARX AC One / Lift2）推理部署、操作任务调优与 13 步长程化学实验 Demo 构建，模型真机组合泛化均分达 76.3%（超 π0.5 +18.4pp）。",
       },
     ],
   },
@@ -450,18 +450,18 @@ export const englishExperience: ExperienceItem[] = [
     },
     detailedPoints: [
       {
-        title: "Core R&D for SageVLA-A2 (InternVLA-A2)",
-        body: "Addressing short-horizon motor supervision, per-task SFT, and fragmented multimodal modules, co-designed SageVLA-A2's architecture and training: Qwen3.5-4B + an 825M action expert unifying ≤32-frame visual history, structured reasoning, future images, and actions under FDM/IDM dynamics.",
+        title: "SageVLA-A2: Unified Autoregressive Model (1st Core Contributor)",
+        body: "As 1st Core Contributor (2nd author), led the architecture and training-strategy design of the open-source foundation model SageVLA-A2. Built on Qwen3.5 and a lightweight MoT action expert, it unifies long visual history, Memory–Scene–Subtask reasoning, and bidirectional IDM/FDM dynamics across multi-round large-scale long-sequence pre-training.",
         secondaryBody:
-          "Contributed to sim and real-robot evaluation (ARX dual-arm & unseen Wuji hand): one checkpoint reaches 80.7% real zero-shot (+39.8pp vs. π0.5), 93.3% self-correction, 83.3% SFT mean, 58.7% (#1) on RoboDojo Memory, and 76.7% on X2Real Mobile.",
+          "Contributed to simulation and real-robot evaluation/deployment: 80.7% real zero-shot (+39.8pp vs. π0.5), 83.3% complex/cross-embodiment SFT (+47.8pp vs. π0.5), 65.9% on X2Real (+10.6pp vs. Wall-OSS-1.0), and 58.7% on RoboDojo Memory (+3.1pp vs. 14B VPP2).",
       },
       {
         title: "18,000-Hour Embodied Pre-training & Data Pipeline",
-        body: "Led development of the 18,000+ hour cross-embodiment trajectory and 3M multimodal QA pre-training data pipeline—covering gripper-boundary segmentation, VLM structured reasoning annotation, rule-based quality checks, and generative synthesis of egocentric human demonstration videos—paired with single-stage multi-objective loss balancing, Muon/AdamW, and FSDP2 for stable large-scale long-sequence pre-training.",
+        body: "Led development of the 18,000+ hour cross-embodiment trajectory and 3M multimodal QA pre-training data pipeline—covering gripper-boundary segmentation, VLM structured reasoning annotation, rule-based quality checks, and generative synthesis of egocentric human demonstration videos—paired with single-stage multi-objective loss balancing, Muon/AdamW, and FSDP2 for stable multi-round large-scale pre-training.",
       },
       {
         title: "InternVLA-A1.5 Post-Training & Real-Robot Validation",
-        body: "Handled downstream post-training adaptation, multi-benchmark simulation evaluation, and key ablations around VLM + VQA and Foresight Tokens world-dynamics distillation, as well as dual-arm real-robot deployment (ARX AC One / Lift2) and 13-step chemistry manipulation demos, achieving 76.3% average success on real-robot compositional generalization (+18.4pp over π0.5).",
+        body: "Handled downstream post-training adaptation, multi-benchmark simulation evaluation, ablations, and iterative model optimization around VLM + VQA and Foresight Tokens world-dynamics distillation, as well as dual-arm real-robot deployment (ARX AC One / Lift2) and 13-step chemistry manipulation demos, achieving 76.3% average success on real-robot compositional generalization (+18.4pp over π0.5).",
       },
     ],
   },
