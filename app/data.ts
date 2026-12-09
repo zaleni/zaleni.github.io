@@ -164,7 +164,7 @@ export const publications: PublicationItem[] = [
     secondaryMeta: "已开源",
     roleTag: "第二作者 · 核心成员",
     summary:
-      "针对传统 VLA 短视窗反应式模仿缺乏长程记忆、依赖逐任务微调的瓶颈，提出长序列统一自回归（Any-to-Any）具身基座 SageVLA-A2。基于 Qwen3.5-4B 与 825M 轻量 Flow Matching 动作专家，在共享词表内统一建模 ≤32 帧视觉历史、三段式推理（Memory–Scene–Subtask）及 IDM/FDM 双向未来图-动作动态；经 18,000+ 小时操控轨迹与 3M 多模态 QA 联训，单一预训练权重即可在真机零样本执行全新任务并依托视觉历史在线自纠错。",
+      "现有 VLA 与 WAM 尽管架构不断演进，但大多仍将机器人学习简化为短视窗动作模仿，仅依赖稀疏的单模态动作监督与逐任务微调，丢弃了长程任务进度、物理动态与动作后果；同时既往多模态方法常将视觉预测与控制拆分于外部模型或独立专家中，难以在同一目标下共享表征。SageVLA-A2 围绕“训练数据的组织方式决定模型所学”的理念，基于 Qwen3.5-4B 与 825M 轻量 Flow Matching 动作专家提出统一自回归（Any-to-Any）具身推理框架，在共享词表内联合建模长视觉历史（≤32 帧）、结构化文本推理（Memory / Scene / Subtask）、未来图像与离散动作，并混训正逆向动力学（FDM / IDM）。经约 18,000 小时操控数据与 3M 多模态 QA 预训练后，单一权重即可在真机零样本执行全新任务、借助视觉历史在线纠错，并高效迁移至复杂微调任务与未见灵巧手。",
     highlights: [
       "真机新任务零样本 80.7%（超 π0.5 +39.8pp）",
       "在线失败纠错 93.3%",
@@ -299,7 +299,7 @@ export const englishPublications: PublicationItem[] = [
     secondaryMeta: "Open-Source",
     roleTag: "2nd Author · Core Contributor",
     summary:
-      "To move beyond short-horizon reactive imitation and per-task fine-tuning, SageVLA-A2 formulates embodied control as unified any-to-any autoregressive reasoning. Built on Qwen3.5-4B paired with an 825M flow-matching action decoder, it jointly models up to 32 frames of visual history, structured Memory–Scene–Subtask reasoning, and bidirectional IDM/FDM visual-action dynamics in one shared token space. Pre-trained on ~18,000 hours of robot trajectories and 3M multimodal QA pairs, a single checkpoint performs unseen real-robot tasks zero-shot and recovers from failures online.",
+      "Although VLAs and WAMs have evolved rapidly in architecture, most still cast robot learning as short-horizon imitation with sparse single-modality motor supervision and task-specific SFT—discarding long-horizon task progress, physical dynamics, and action consequences—while prior multimodal designs separate visual prediction and control across external models or disjoint experts. Centered on how embodied training data are organized, SageVLA-A2 formulates robot learning as unified any-to-any autoregressive reasoning within one Qwen3.5-4B token space paired with an 825M flow-matching action expert, jointly modeling up to 32 frames of visual history, structured text reasoning (Memory, Scene, Subtask), future images, and discrete actions under bidirectional FDM/IDM dynamics. Pre-trained on ~18,000 hours of robot demonstrations and 3M multimodal QA pairs, a single checkpoint executes novel real-robot tasks zero-shot, recovers from failures via visual history, and transfers cleanly to specialized tasks and unseen dexterous hands.",
     highlights: [
       "Real-Robot Zero-Shot: 80.7% (+39.8pp vs. π0.5)",
       "Online Self-Correction: 93.3%",
@@ -399,9 +399,9 @@ export const experience: ExperienceItem[] = [
     detailedPoints: [
       {
         title: "SageVLA-A2 统一自回归具身基座研发",
-        body: "针对传统 VLA 短视窗反应式模仿缺乏长程记忆、依赖逐任务微调的瓶颈，作为核心成员负责新一代开源具身基座 SageVLA-A2（InternVLA-A2）的架构与训练策略设计。基于 Qwen3.5-4B 与 825M 轻量 Flow Matching 动作专家（MoT），在共享词表内统一建模 ≤32 帧视觉历史、三段式结构化推理（Memory–Scene–Subtask）及 IDM/FDM 双向未来图-动作动态，并支持按需快慢思考切换。",
+        body: "面向现有 VLA / WAM 依赖短视窗单模态动作监督与逐任务微调、且多模态目标割裂难以实现新任务零样本泛化的核心问题，作为核心成员负责开源具身基座 SageVLA-A2（InternVLA-A2）的架构与训练策略设计。基于 Qwen3.5-4B 与 825M 轻量 Flow Matching 动作专家，在共享词表内统一建模 ≤32 帧视觉历史、三段式结构化推理（Memory / Scene / Subtask）、未来图像与离散动作，并通过正逆向动力学（FDM / IDM）混训内化物理规律与目标规划，推理期支持显式推理与低时延直出（128.6 ms）按需切换。",
         secondaryBody:
-          "参与多仿真基准与双臂真机（ARX AC One / Lift2、灵巧手）闭环评测部署：单一预训练权重在真机全新任务零样本均分达 80.7%（超同数据 π0.5 +39.8pp），在线失败纠错达 93.3%，复杂任务微调均分 83.3%，RoboDojo 记忆任务达 58.7%（全榜第 1，超 π0.5 +54.0pp），X2Real Mobile 达 76.7%。",
+          "参与仿真基准与双臂真机（ARX-ACONE / ARX-LIFT2、未见 Wuji 灵巧手）闭环评测部署：单一预训练权重在真机全新任务零样本均分达 80.7%（超同数据 π0.5 +39.8pp），依托视觉历史实现失败在线自纠错（93.3%），在解线缆、MOF 反应搭建与灵巧手拧瓶盖等微调任务均分达 83.3%，并在 RoboDojo 记忆任务（58.7%，全榜第 1）与 X2Real Mobile（76.7%）领先。",
       },
       {
         title: "万小时级具身预训练与数据体系",
@@ -451,9 +451,9 @@ export const englishExperience: ExperienceItem[] = [
     detailedPoints: [
       {
         title: "Core R&D for SageVLA-A2 (InternVLA-A2)",
-        body: "To move beyond short-horizon reactive imitation and per-task fine-tuning, served as a core contributor responsible for the architecture and training design of the open-source foundation model SageVLA-A2 (InternVLA-A2). Built on Qwen3.5-4B paired with an 825M lightweight flow-matching action expert (MoT), it unifies up to 32 frames of visual history, structured Memory–Scene–Subtask reasoning, and bidirectional IDM/FDM visual-action dynamics with on-demand fast/slow switching.",
+        body: "Addressing the reliance of existing VLAs and WAMs on short-horizon single-modality motor supervision, task-specific SFT, and fragmented multimodal modules that hinder zero-shot generalization, served as a core contributor responsible for the architecture and training design of the open-source model SageVLA-A2 (InternVLA-A2). Built on Qwen3.5-4B and an 825M flow-matching action expert, it unifies up to 32 frames of visual history, structured Memory/Scene/Subtask text reasoning, future images, and discrete actions in one token space under bidirectional FDM/IDM dynamics, with optional reasoning or direct low-latency execution (128.6 ms).",
         secondaryBody:
-          "Contributed to simulation and real-robot evaluation/deployment on ARX dual-arm platforms (AC One, Lift2) and dexterous hands: a single pretrained checkpoint reaches 80.7% zero-shot success on unseen real-robot tasks (+39.8pp vs. π0.5 trained on the same data), 93.3% online self-correction, 83.3% fine-tuned mean, 58.7% (#1) on RoboDojo Memory (+54.0pp vs. π0.5), and 76.7% on X2Real Mobile.",
+          "Contributed to simulation benchmarks and real-robot evaluation/deployment on ARX-ACONE, ARX-LIFT2, and the unseen Wuji dexterous hand: a single pretrained checkpoint achieves 80.7% zero-shot success on novel real-robot tasks (+39.8pp vs. π0.5 trained on the same data), 93.3% online failure recovery via visual history, 83.3% fine-tuned average across cable untangling, MOF reaction setup, and dexterous bottle uncapping, 58.7% (#1) on RoboDojo Memory, and 76.7% on X2Real Mobile.",
       },
       {
         title: "18,000-Hour Embodied Pre-training & Data Pipeline",
