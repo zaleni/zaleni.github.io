@@ -399,7 +399,7 @@ export const experience: ExperienceItem[] = [
     detailedPoints: [
       {
         title: "SageVLA-A2 统一自回归具身基座研发（核心成员第一）",
-        body: "作为核心成员（Core Contributor 第一 / 第二作者），核心负责开源具身基座 SageVLA-A2 的架构与训练策略设计。基于 Qwen3.5 与轻量 MoT 动作专家，在共享词表内统一建模长历史视觉、三段式推理（Memory–Scene–Subtask）及 IDM/FDM 双向未来图-动作动态，推进多轮大规模长序列联训与迭代优化。",
+        body: "作为核心成员，负责开源具身基座 SageVLA-A2 的架构与训练策略设计。基于 Qwen3.5 与轻量 MoT 动作专家，在共享词表内统一建模长历史视觉、三段式推理（Memory–Scene–Subtask）及 IDM/FDM 双向未来图-动作动态，推进多轮大规模长序列联训与迭代优化。",
         secondaryBody:
           "参与仿真与真机评测部署：单权重真机零样本达 80.7%（超同数据 π0.5 +39.8pp）、复杂/跨本体微调 83.3%（超 π0.5 +47.8pp）；仿真 X2Real 65.9%（超 Wall-OSS-1.0 +10.6pp）、RoboDojo Memory 维度 58.7%（超 14B VPP2 +3.1pp）。",
       },
@@ -451,7 +451,7 @@ export const englishExperience: ExperienceItem[] = [
     detailedPoints: [
       {
         title: "SageVLA-A2: Unified Autoregressive Model (1st Core Contributor)",
-        body: "As 1st Core Contributor (2nd author), led the architecture and training-strategy design of the open-source foundation model SageVLA-A2. Built on Qwen3.5 and a lightweight MoT action expert, it unifies long visual history, Memory–Scene–Subtask reasoning, and bidirectional IDM/FDM dynamics across multi-round large-scale long-sequence pre-training.",
+        body: "As 1st Core Contributor, led the architecture and training-strategy design of the open-source foundation model SageVLA-A2. Built on Qwen3.5 and a lightweight MoT action expert, it unifies long visual history, Memory–Scene–Subtask reasoning, and bidirectional IDM/FDM dynamics across multi-round large-scale long-sequence pre-training.",
         secondaryBody:
           "Contributed to simulation and real-robot evaluation/deployment: 80.7% real zero-shot (+39.8pp vs. π0.5), 83.3% complex/cross-embodiment SFT (+47.8pp vs. π0.5), 65.9% on X2Real (+10.6pp vs. Wall-OSS-1.0), and 58.7% on RoboDojo Memory (+3.1pp vs. 14B VPP2).",
       },
