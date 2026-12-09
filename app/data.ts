@@ -162,7 +162,7 @@ export const publications: PublicationItem[] = [
     authorNote: "† Project Lead · * Core Contributor",
     venue: "arXiv:2612.06090 · 2026",
     secondaryMeta: "已开源",
-    roleTag: "第二作者 · 核心成员第一",
+    roleTag: "第二作者 · Core Contributor 第一",
     summary:
       "现有 VLA 与 WAM 尽管架构不断演进，但大多仍将机器人学习简化为短视窗动作模仿，仅依赖稀疏的单模态动作监督与逐任务微调，丢弃了长程任务进度、物理动态与动作后果；同时既往多模态方法常将视觉预测与控制拆分于外部模型或独立专家中，难以在同一目标下共享表征。SageVLA-A2 围绕“训练数据的组织方式决定模型所学”的理念，基于 Qwen3.5-4B 与 825M 轻量 Flow Matching 动作专家提出统一自回归（Any-to-Any）具身推理框架，在共享词表内联合建模长视觉历史（≤32 帧）、结构化文本推理（Memory / Scene / Subtask）、未来图像与离散动作，并混训正逆向动力学（FDM / IDM）。经约 18,000 小时操控数据与 3M 多模态 QA 预训练后，单一权重即可在真机零样本执行全新任务、借助视觉历史在线纠错，并高效迁移至复杂微调任务与未见灵巧手。",
     highlights: [
@@ -398,7 +398,7 @@ export const experience: ExperienceItem[] = [
     project: null,
     detailedPoints: [
       {
-        title: "SageVLA-A2 统一自回归具身基座研发（核心成员第一）",
+        title: "SageVLA-A2 统一自回归具身基座研发（Core Contributor 第一）",
         body: "作为核心成员，负责开源具身基座 SageVLA-A2 的架构与训练策略设计。基于 Qwen3.5 与轻量 MoT 动作专家，在共享词表内统一建模长历史视觉、三段式推理（Memory–Scene–Subtask）及 IDM/FDM 双向未来图-动作动态，推进多轮大规模长序列联训与迭代优化。",
         secondaryBody:
           "参与仿真与真机评测部署：单权重真机零样本达 80.7%（超同数据 π0.5 +39.8pp）、复杂/跨本体微调 83.3%（超 π0.5 +47.8pp）；仿真 X2Real 65.9%（超 Wall-OSS-1.0 +10.6pp）、RoboDojo Memory 维度 58.7%（超 14B VPP2 +3.1pp）。",
