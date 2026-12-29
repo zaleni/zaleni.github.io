@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   ...sharedMetadata,
   title: "江佳浩｜具身智能算法研究",
   description:
-    "江佳浩的学术个人主页：同济大学电子信息硕士、上海人工智能实验室 Physical Intelligence Team 科研实习生，研究方向为通用具身智能算法、VLA / WAM 基础模型与大规模具身预训练与数据。",
+    "江佳浩的学术个人主页：同济大学电子信息硕士，曾任上海人工智能实验室 Physical Intelligence Team 科研实习生，研究方向为通用具身智能算法、VLA / WAM 基础模型与大规模具身预训练与数据。",
   alternates: {
     canonical: "/",
     languages: {

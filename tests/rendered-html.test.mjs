@@ -17,7 +17,7 @@ test("exports the refined Chinese academic homepage at the site root", async () 
   assert.match(html, /预计 2027 年 3 月毕业/);
   assert.match(html, /宋井宽/);
   assert.match(html, /马浩翔/);
-  assert.match(html, /专业排名 2 \/ 320（前 1%）· 研究生国家奖学金/);
+  assert.match(html, /专业排名 2 \/ 320（前 1%）· 研究生国家奖学金 · 同济大学优秀学生/);
   assert.match(html, /专业排名 11 \/ 204（前 6%）/);
 
   assert.match(html, /<h2>论文与研究<\/h2>/);
@@ -26,7 +26,9 @@ test("exports the refined Chinese academic homepage at the site root", async () 
   assert.match(html, /研究交流与合作/);
 
   assert.match(html, /WSA₁: A 3D-Centric World-Spatial-Action Model/);
-  assert.match(html, /ICLR 2027 Under Review/);
+  assert.match(html, /<span class="ed-venue-tag">ICLR 2027<\/span>/);
+  assert.doesNotMatch(html, /ICLR 2027 Under Review/);
+  assert.match(html, /已开源 · GitHub 500\+ Stars/);
   assert.match(html, /93\.3%/);
   assert.match(html, /80\.5%/);
   assert.match(html, /id="paper-wsa1"/);
@@ -54,7 +56,8 @@ test("exports the refined Chinese academic homepage at the site root", async () 
   assert.match(html, /FSDP2/);
   assert.match(html, /SGLang/);
   assert.match(html, /软件著作权 2 项/);
-  assert.match(html, /2026\.07 — 至今/);
+  assert.match(html, /2026\.07 — 2026\.12/);
+  assert.doesNotMatch(html, /2026\.07 — 至今/);
   assert.match(html, /2025\.03 — 2025\.12/);
   assert.match(html, /src="\/videos\/sagevla-a2\.mp4"/);
   assert.match(html, /src="\/videos\/boundless-large-model\.mp4"/);
@@ -91,12 +94,16 @@ test("exports a fully localized English homepage", async () => {
   assert.match(html, /Skip to main content/);
   assert.match(html, /About Me/);
   assert.match(html, /Publications &amp; Research|Publications & Research/);
+  assert.match(html, /<span class="ed-venue-tag">ICLR 2027<\/span>/);
+  assert.doesNotMatch(html, /ICLR 2027 Under Review/);
   assert.match(html, /SageVLA-A2: Zero-Shot Instruction Following with Unified Autoregressive Reasoning/);
-  assert.match(html, /Rank 2 \/ 320 \(Top 1%\) · National Scholarship/);
+  assert.match(html, /Open-Source · GitHub 500\+ Stars/);
+  assert.match(html, /Rank 2 \/ 320 \(Top 1%\) · National Scholarship · Tongji Outstanding Student/);
   assert.match(html, /Shanghai MagX AI Technology Co\., Ltd\./);
   assert.match(html, /National Scholarship for Graduate Students/);
   assert.match(html, /4th \/ 300\+/);
-  assert.match(html, /Jul 2026 — Present/);
+  assert.match(html, /Jul 2026 — Dec 2026/);
+  assert.doesNotMatch(html, /Jul 2026 — Present/);
   assert.match(html, /Honors &amp; Competitions|Honors & Competitions/);
   assert.match(html, /Research Discussions &amp; Collaboration|Research Discussions & Collaboration/);
   assert.match(html, /src="\/videos\/sagevla-a2-overview\.en\.vtt"/);
@@ -194,6 +201,6 @@ test("keeps only the production route and is configured for GitHub Pages", async
   assert.match(aliasScript, /copyFile\(englishFile, new URL\("index\.html", englishDirectory\)\)/);
   assert.match(sitemap, /https:\/\/zaleni\.github\.io\//);
   assert.match(sitemap, /https:\/\/zaleni\.github\.io\/en\//);
-  assert.match(sitemap, /2026-12-08/);
+  assert.match(sitemap, /2026-12-29/);
   assert.match(robots, /Sitemap: https:\/\/zaleni\.github\.io\/sitemap\.xml/);
 });

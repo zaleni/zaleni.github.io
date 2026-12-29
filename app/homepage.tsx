@@ -36,10 +36,6 @@ const personSchema = {
     "@type": "CollegeOrUniversity",
     name: "Tongji University",
   },
-  worksFor: {
-    "@type": "Organization",
-    name: "Shanghai Artificial Intelligence Laboratory",
-  },
   knowsAbout: [
     "Embodied artificial intelligence",
     "Vision-language-action models",
@@ -152,19 +148,19 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
 
             <dl className="ed-meta-list">
               <div>
-                <dt>{isEnglish ? "Current" : "当前"}</dt>
+                <dt>{isEnglish ? "Affiliation" : "院校"}</dt>
                 <dd>
-                  <strong>{pageProfile.current}</strong>
-                  {pageProfile.currentRoleLines.map((line) => (
+                  <strong>{pageProfile.university}</strong>
+                  {pageProfile.degreeLines.map((line) => (
                     <span key={line}>{line}</span>
                   ))}
                 </dd>
               </div>
               <div>
-                <dt>{isEnglish ? "Affiliation" : "院校"}</dt>
+                <dt>{isEnglish ? "Previous" : "实习"}</dt>
                 <dd>
-                  <strong>{pageProfile.university}</strong>
-                  {pageProfile.degreeLines.map((line) => (
+                  <strong>{pageProfile.previous}</strong>
+                  {pageProfile.previousRoleLines.map((line) => (
                     <span key={line}>{line}</span>
                   ))}
                 </dd>
@@ -258,7 +254,7 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
                     <a className="ed-inline-link" href="https://cs.tongji.edu.cn/info/1061/3722.htm" {...externalProps}>
                       Jingkuan Song
                     </a>
-                    , and expect to graduate in March 2027. I am currently a research intern in the{" "}
+                    , and expect to graduate in March 2027. From July to December 2026, I was a research intern in the{" "}
                     <strong>Physical Intelligence Team, Shanghai AI Laboratory</strong>, mentored by{" "}
                     <a className="ed-inline-link" href="https://mahaoxiang822.github.io/" {...externalProps}>
                       Haoxiang Ma
@@ -281,7 +277,7 @@ export default function Homepage({ locale = "zh" }: { locale?: Locale }) {
                     <a className="ed-inline-link" href="https://cs.tongji.edu.cn/info/1061/3722.htm" {...externalProps}>
                       宋井宽
                     </a>
-                    教授，预计 2027 年 3 月毕业；目前在<strong>上海人工智能实验室</strong>物理智能中心（Physical Intelligence Team）开展科研实习，指导老师为
+                    教授，预计 2027 年 3 月毕业；曾于 2026 年 7 月至 12 月在<strong>上海人工智能实验室</strong>物理智能中心（Physical Intelligence Team）担任科研实习生，指导老师为
                     <a className="ed-inline-link" href="https://mahaoxiang822.github.io/" {...externalProps}>
                       马浩翔
                     </a>

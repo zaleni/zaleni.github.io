@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   ...sharedMetadata,
   title: "Jiahao Jiang | Embodied AI Research",
   description:
-    "Academic homepage of Jiahao Jiang, an M.Eng. student at Tongji University and research intern in the Physical Intelligence Team at Shanghai AI Laboratory, working on VLA and World-Action foundation models (WSA₁, SageVLA-A2, InternVLA-A1.5) and large-scale embodied pre-training.",
+    "Academic homepage of Jiahao Jiang, an M.Eng. student at Tongji University and former research intern in the Physical Intelligence Team at Shanghai AI Laboratory, working on VLA and World-Action foundation models (WSA₁, SageVLA-A2, InternVLA-A1.5) and large-scale embodied pre-training.",
   alternates: {
     canonical: "/en/",
     languages: {

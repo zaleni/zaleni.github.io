@@ -5,8 +5,8 @@ export type ProfileData = {
   focusLines: string[];
   university: string;
   degreeLines: string[];
-  current: string;
-  currentRoleLines: string[];
+  previous: string;
+  previousRoleLines: string[];
   location: string;
   email: string;
   github: string;
@@ -99,8 +99,8 @@ export const profile: ProfileData = {
   focusLines: ["VLA / WAM 基础模型", "大规模具身预训练与数据"],
   university: "同济大学",
   degreeLines: ["电子信息硕士 · 预计 2027.03 毕业"],
-  current: "上海人工智能实验室",
-  currentRoleLines: ["物理智能中心", "Physical Intelligence Team"],
+  previous: "上海人工智能实验室",
+  previousRoleLines: ["物理智能中心 · 2026.07 — 2026.12", "Physical Intelligence Team"],
   location: "上海",
   email: "zaleni233@outlook.com",
   github: "https://github.com/zaleni",
@@ -114,8 +114,8 @@ export const englishProfile: ProfileData = {
   focusLines: ["VLA & World-Action Models", "Large-Scale Embodied Pre-training"],
   university: "Tongji University",
   degreeLines: ["M.Eng. in Electronic Information", "Expected Mar 2027"],
-  current: "Shanghai AI Laboratory",
-  currentRoleLines: ["Research Intern", "Physical Intelligence Team"],
+  previous: "Shanghai AI Laboratory",
+  previousRoleLines: ["Research Intern · Jul–Dec 2026", "Physical Intelligence Team"],
   location: "Shanghai, China",
 };
 
@@ -132,8 +132,8 @@ export const publications: PublicationItem[] = [
     authorsBefore: "",
     self: "Jiahao Jiang",
     authorsAfter: ", Jianing Zhang, Zhenhan Yin, Ruidong Chen, et al.",
-    venue: "ICLR 2027 Under Review",
-    secondaryMeta: "arXiv, 2026",
+    venue: "ICLR 2027",
+    secondaryMeta: "已开源",
     roleTag: "第一作者",
     summary:
       "针对现有世界-动作模型多停留在单向“世界→动作”预测、缺乏动作因果闭环的问题，提出以 3D 空间为中心的双向 World–Spatial–Action 框架，通过 MoT 架构与双向注意力掩码联合建模动作条件 3D 世界演变、3D 引导 2D 未来视觉与连续动作解码。仅用 6,000+ 小时虚实与人机混合数据（真机仅 1,000 小时），3B / 6B 模型即在仿真、分布外泛化与多本体真机操控中大幅领先，并获 CVPR 2026 RoboChallenge 总榜第 4、高校团队第 1。",
@@ -161,7 +161,7 @@ export const publications: PublicationItem[] = [
     authorsAfter: ", Liqun He*, Xiaoxu Xu*, et al.",
     authorNote: "† Project Lead · * Core Contributor",
     venue: "arXiv:2612.06090 · 2026",
-    secondaryMeta: "已开源",
+    secondaryMeta: "已开源 · GitHub 500+ Stars",
     roleTag: "第二作者 · Core Contributor 第一",
     summary:
       "现有 VLA 与 WAM 尽管架构不断演进，但大多仍将机器人学习简化为短视窗动作模仿，仅依赖稀疏的单模态动作监督与逐任务微调，丢弃了长程任务进度、物理动态与动作后果；同时既往多模态方法常将视觉预测与控制拆分于外部模型或独立专家中，难以在同一目标下共享表征。SageVLA-A2 围绕“训练数据的组织方式决定模型所学”的理念，基于 Qwen3.5-4B 与 825M 轻量 Flow Matching 动作专家提出统一自回归（Any-to-Any）具身推理框架，在共享词表内联合建模长视觉历史（≤32 帧）、结构化文本推理（Memory / Scene / Subtask）、未来图像与离散动作，并混训正逆向动力学（FDM / IDM）。经约 18,000 小时操控数据与 3M 多模态 QA 预训练后，单一权重即可在真机零样本执行全新任务、借助视觉历史在线纠错，并高效迁移至复杂微调任务与未见灵巧手。",
@@ -187,7 +187,7 @@ export const publications: PublicationItem[] = [
     self: "Jiahao Jiang",
     authorsAfter: ", Yuyin Yang, et al.",
     venue: "ICRA 2027 Under Review",
-    secondaryMeta: "arXiv, 2026 · GitHub 500+ Stars",
+    secondaryMeta: "arXiv, 2026",
     summary:
       "在原生 VLM 骨干上联合训练 3M 多模态 QA 与 1.2M 操控轨迹以保持通用语义，并引入少量可学习 Foresight Tokens 在训练期隐式蒸馏冻结视频世界模型（Wan2.2）的物理动力学。部署时彻底移除视频生成分支，兼顾约 0.1 秒/步的实时闭环控制与长程泛化能力，在六大仿真基准综合领先，并稳定完成真机未见指令组合与 13 步长程化学实验操作。",
     highlights: [
@@ -276,6 +276,7 @@ export const publications: PublicationItem[] = [
 export const englishPublications: PublicationItem[] = [
   {
     ...publications[0],
+    secondaryMeta: "Open-Source",
     roleTag: "First Author",
     summary:
       "Existing world-action models largely follow a one-way world-to-action paradigm without verifying whether generated actions align with predicted physical evolution. WSA₁ introduces a 3D-centric bidirectional World–Spatial–Action architecture using Mixture-of-Transformers and structured masking to couple action-conditioned 3D world states, 3D-guided 2D future visual prediction, and continuous control. Pre-trained on 6,000+ hours of mixed demonstrations (only 1,000h real-robot), our 3B/6B models surpass larger WAMs across simulation and real-robot tasks, placing 4th overall (1st among university teams) in the CVPR 2026 RoboChallenge.",
@@ -296,7 +297,7 @@ export const englishPublications: PublicationItem[] = [
   },
   {
     ...publications[1],
-    secondaryMeta: "Open-Source",
+    secondaryMeta: "Open-Source · GitHub 500+ Stars",
     roleTag: "2nd Author · 1st Core Contributor",
     summary:
       "Although VLAs and WAMs have evolved rapidly in architecture, most still cast robot learning as short-horizon imitation with sparse single-modality motor supervision and task-specific SFT—discarding long-horizon task progress, physical dynamics, and action consequences—while prior multimodal designs separate visual prediction and control across external models or disjoint experts. Centered on how embodied training data are organized, SageVLA-A2 formulates robot learning as unified any-to-any autoregressive reasoning within one Qwen3.5-4B token space paired with an 825M flow-matching action expert, jointly modeling up to 32 frames of visual history, structured text reasoning (Memory, Scene, Subtask), future images, and discrete actions under bidirectional FDM/IDM dynamics. Pre-trained on ~18,000 hours of robot demonstrations and 3M multimodal QA pairs, a single checkpoint executes novel real-robot tasks zero-shot, recovers from failures via visual history, and transfers cleanly to specialized tasks and unseen dexterous hands.",
@@ -383,7 +384,7 @@ export const englishPublications: PublicationItem[] = [
 
 export const experience: ExperienceItem[] = [
   {
-    period: "2026.07 — 至今",
+    period: "2026.07 — 2026.12",
     organization: "上海人工智能实验室",
     role: "科研实习生 · 物理智能中心 · Physical Intelligence Team",
     logo: "/logos/shanghai-ai-lab.webp",
@@ -439,7 +440,7 @@ export const experience: ExperienceItem[] = [
 export const englishExperience: ExperienceItem[] = [
   {
     ...experience[0],
-    period: "Jul 2026 — Present",
+    period: "Jul 2026 — Dec 2026",
     organization: "Shanghai AI Laboratory",
     role: "Research Intern · Physical Intelligence Team",
     logoAlt: "Shanghai AI Laboratory logo",
@@ -490,7 +491,7 @@ export const education: EducationItem[] = [
     school: "同济大学",
     detail: "电子与信息工程学院 · 电子信息硕士",
     advisor: "导师：宋井宽教授（国家杰青）",
-    honors: "专业排名 2 / 320（前 1%）· 研究生国家奖学金",
+    honors: "专业排名 2 / 320（前 1%）· 研究生国家奖学金 · 同济大学优秀学生",
     logo: "/logos/tongji.png",
     logoAlt: "同济大学校徽",
   },
@@ -511,7 +512,7 @@ export const englishEducation: EducationItem[] = [
     school: "Tongji University",
     detail: "College of Electronic and Information Engineering · M.Eng. in Electronic Information",
     advisor: "Advisor: Prof. Jingkuan Song",
-    honors: "Rank 2 / 320 (Top 1%) · National Scholarship",
+    honors: "Rank 2 / 320 (Top 1%) · National Scholarship · Tongji Outstanding Student",
     logoAlt: "Tongji University emblem",
   },
   {
